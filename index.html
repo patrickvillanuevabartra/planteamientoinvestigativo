@@ -122,18 +122,18 @@
   .temaResLbl{font-family:'Poppins',sans-serif;font-size:11px;color:var(--amber);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
   .fishCenter{background:var(--ink);color:#fff;border-radius:4px;padding:12px 16px;font-style:italic;margin-bottom:16px;font-size:14px;}
   .fishLabel{font-family:'Poppins',sans-serif;font-size:11px;color:var(--amber);font-style:normal;letter-spacing:.04em;display:block;margin-bottom:4px;}
-  .grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-  .catBox{border:1px solid var(--line);border-radius:4px;padding:12px;background:#fafbf9;}
+  
+  
   .catTitle{font-family:'Poppins',sans-serif;font-size:12px;color:var(--amber);margin-bottom:8px;}
   .causa{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:3px;padding:5px 8px;margin-bottom:3px;}
   .causa button{border:none;background:transparent;color:#b04a3a;font-size:16px;line-height:1;padding:0;}
-  .causaWrap{margin-bottom:8px;}
-  .subList{padding-left:12px;margin-top:2px;}
-  .subcausa{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;font-size:12px;color:#5c584c;background:#f4f6f2;border:1px solid var(--line);border-radius:3px;padding:3px 7px;margin-bottom:3px;}
+  
+  
+  
   .subcausa button{border:none;background:transparent;color:#b04a3a;font-size:14px;line-height:1;padding:0;}
   .addSub{font-size:12px;width:100%;margin-top:2px;}
-  .catTitleRow{display:flex;gap:4px;align-items:center;margin-bottom:8px;}
-  .catEdit{font-family:'Poppins',sans-serif;font-size:12px;color:var(--amber);font-weight:600;border:1px solid transparent;background:transparent;padding:2px 4px;border-radius:3px;flex:1;}
+  
+  
   .catEdit:hover,.catEdit:focus{border-color:var(--line);background:#fff;}
   .catDel{border:none;background:transparent;color:#b04a3a;font-size:16px;line-height:1;padding:0 4px;cursor:pointer;}
   .parTable{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px;}
@@ -233,10 +233,10 @@
      se está y que solo hay tres. */
   /* Resaltado de lo priorizado en el Pareto. El contraste es fuerte a
      propósito: tiene que verse de un vistazo entre decenas de causas. */
-  .causa.esPrior,.subcausa.esPrior{background:#fbf4ee;border-color:var(--amber);
-                                   box-shadow:inset 3px 0 0 var(--amber);}
-  .causa.esPrior>span,.subcausa.esPrior>span{color:#8a4a1f;font-weight:600;}
-  .causa.enRuta,.subcausa.enRuta{box-shadow:inset 3px 0 0 #e8d3c3;}
+  .nodo.esPrior{background:#fbf4ee;border-radius:5px;padding-left:9px;padding-right:7px;
+                box-shadow:inset 3px 0 0 var(--amber);}
+  .nodo.esPrior .nodoTxt{color:#8a4a1f;font-weight:600;}
+  .nodo.enRuta{box-shadow:inset 3px 0 0 #e8d3c3;border-radius:5px;padding-left:9px;}
   .priTag{flex-shrink:0;margin-left:auto;background:var(--amber);color:#fff;
           font-size:10.5px;font-weight:700;letter-spacing:.06em;
           border-radius:99px;padding:2px 8px;}
@@ -301,17 +301,80 @@
   .pqAcc{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px;}
   .pqAcc .btnMini[disabled]{opacity:.45;cursor:not-allowed;}
   @media(max-width:600px){ .pqStep{padding:10px;gap:9px;} .pqNum{width:28px;height:28px;font-size:14px;} }
-  .nivTag{flex-shrink:0;font-size:9px;letter-spacing:.08em;text-transform:uppercase;
-          font-weight:700;border-radius:99px;padding:2px 6px;margin-right:7px;}
+
+  /* ════════ Diagrama de Ishikawa ════════
+     El árbol dejó de ser cajas dentro de cajas: con tres bordes y tres
+     rellenos anidados, en una columna de un tercio del ancho no quedaba
+     sitio para el texto. Ahora cada nivel cuelga de una espina vertical,
+     como en el propio diagrama, y el color de esa espina dice en qué nivel
+     se está. El ancho que ganan los bordes se lo queda la lectura. */
+  .ishiAncho{width:min(1240px, calc(100vw - 48px));position:relative;left:50%;
+             transform:translateX(-50%);}
+  .grid6{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));
+         gap:18px;align-items:start;}
+
+  .catBox{border:1px solid var(--line);border-radius:8px;padding:16px 18px 14px;
+          background:#fff;}
+  .catTitleRow{display:flex;gap:6px;align-items:center;padding-bottom:10px;
+               margin-bottom:4px;border-bottom:1px solid #eceee9;}
+  .catEdit{font-family:'Poppins',sans-serif;font-size:14.5px;color:var(--amber);
+           font-weight:600;border:1px solid transparent;background:transparent;
+           padding:3px 4px;border-radius:4px;flex:1;min-width:0;}
+  .catEdit:hover{background:#faf8f5;}
+
+  /* Una rama por nivel. El color de la línea es el del nivel que cuelga. */
+  .rama{position:relative;padding-left:17px;}
+  .rama::before{content:'';position:absolute;left:4px;top:0;bottom:17px;width:2px;
+                border-radius:2px;}
+  .rama1::before{background:#e4cfc2;}
+  .rama2::before{background:#e2dcc0;}
+  .rama3::before{background:#c9dedb;}
+  .rama1{padding-left:0;}
+  .rama1>.nodo{padding-left:0;}
+  .rama1>.nodo::before{display:none;}
+
+  /* El conector horizontal que une el nodo con su espina */
+  .nodo{position:relative;display:flex;align-items:flex-start;gap:8px;
+        padding:9px 0 9px 2px;line-height:1.45;}
+  .nodo::before{content:'';position:absolute;left:-13px;top:17px;width:11px;height:2px;
+                border-radius:2px;}
+  .nodo.nv2::before{background:#e2dcc0;}
+  .nodo.nv3::before{background:#c9dedb;}
+  .nodo+.rama{margin-top:-4px;}
+
+  .nodoTxt{flex:1;min-width:0;word-break:break-word;}
+  .nv1 .nodoTxt{font-size:15px;color:var(--ink);font-weight:500;}
+  .nv2 .nodoTxt{font-size:14px;color:#4a5a60;}
+  .nv3 .nodoTxt{font-size:13.5px;color:#6a746f;}
+
+  .nodoX{border:none;background:transparent;color:#c0c7c1;font-size:17px;
+         line-height:1;padding:0 2px;flex-shrink:0;cursor:pointer;}
+  .nodoX:hover{color:#9a3b2c;}
+  .nodo:not(:hover) .nodoX{opacity:.35;}
+
+  /* Separador tenue entre causas hermanas: marca el bloque sin encerrarlo */
+  .causaWrap+.causaWrap{border-top:1px solid #f1f3ef;margin-top:4px;padding-top:2px;}
+
+  /* Campos de alta: discretos hasta que se usan */
+  .addInput{border:none;border-bottom:1px dashed transparent;border-radius:0;
+            padding:7px 2px;font-size:13.5px;background:transparent;color:#6a746f;
+            transition:border-color .15s ease;}
+  .catBox:hover .addInput{border-bottom-color:#e2e6df;}
+  .addInput:hover,.addInput:focus{border-bottom-color:var(--teal);}
+  .addInput:focus{color:var(--ink);background:#fbfcfb;}
+  .addInput::placeholder{color:#aab2ac;}
+  .addSub,.addRaiz{font-size:13px;}
+  .nivTag{flex-shrink:0;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+          font-weight:700;border-radius:99px;padding:3px 7px;margin-top:2px;}
   .nivTag1{background:#f8ece6;color:#b4552f;}
   .nivTag2{background:#f7f2e3;color:#8d7526;}
   .nivTag3{background:#e9f3f1;color:#2f6d6a;}
-  .causa,.subcausa{display:flex;align-items:center;}
-  .subWrap{margin-bottom:2px;}
-  .subList{margin-left:14px;padding-left:10px;border-left:2px solid #e3d9b9;}
-  .raizList{margin-left:14px;padding-left:10px;border-left:2px solid #c3ded9;}
-  .subcausa.raiz{background:#fbfaf6;border-color:#e2ddcd;}
-  .subcausa.raiz span{color:#7d7466;}
+  .causa,
+  
+  
+  
+  
+  
   .addRaiz{font-size:12px;}
   .sugBox{background:#eef5f4;border:1px solid #c3ded9;border-radius:5px;
           padding:8px 11px;margin:6px 0;font-size:13px;color:#333d38;line-height:1.5;}
@@ -1695,15 +1758,17 @@ function render(){
           var s2='';
           raices.forEach(function(x,xi){
             var mR = marcaPrior(cat, cz.txt, sb.txt, x);
-            s2+='<div class="subcausa raiz'+mR.cls+'"><span class="nivTag nivTag3">raíz</span>'+
-                '<span>'+esc(x)+'</span>'+mR.tag+
-                '<button onclick="quitarSub2('+ci+','+idx+','+si+','+xi+')">×</button></div>';
+            s2+='<div class="nodo nv3'+mR.cls+'">'+
+                '<span class="nivTag nivTag3">raíz</span>'+
+                '<span class="nodoTxt">'+esc(x)+'</span>'+mR.tag+
+                '<button class="nodoX" title="Quitar" onclick="quitarSub2('+ci+','+idx+','+si+','+xi+')">×</button></div>';
           });
           var mS = marcaPrior(cat, cz.txt, sb.txt, '');
-          subs+='<div class="subWrap"><div class="subcausa'+mS.cls+'">'+
-                '<span class="nivTag nivTag2">sub</span><span>'+esc(sb.txt)+'</span>'+mS.tag+
-                '<button onclick="quitarSub('+ci+','+idx+','+si+')">×</button></div>'+
-                '<div class="raizList">'+s2+
+          subs+='<div><div class="nodo nv2'+mS.cls+'">'+
+                '<span class="nivTag nivTag2">sub</span>'+
+                '<span class="nodoTxt">'+esc(sb.txt)+'</span>'+mS.tag+
+                '<button class="nodoX" title="Quitar" onclick="quitarSub('+ci+','+idx+','+si+')">×</button></div>'+
+                '<div class="rama rama3">'+s2+
                 '<input class="addInput addRaiz" placeholder="'+
                 (raices.length ? '+ otra causa raíz de esta subcausa' : '+ causa raíz \u00b7 nivel 3 (¿por qué ocurre la subcausa?)')+'" '+
                 'onkeydown="if(event.key===\'Enter\'){var v=this.value;this.value=\'\';if(v.trim())agregarSub2('+ci+','+idx+','+si+',v);}" onblur="var v=this.value;this.value=\'\';if(v.trim())agregarSub2('+ci+','+idx+','+si+',v);"></div></div>';
@@ -1712,9 +1777,10 @@ function render(){
         var pqAbierta = PQ_ABIERTO && PQ_ABIERTO.ci===ci && PQ_ABIERTO.idx===idx;
         var nPq = (cz.porques||[]).length;
         items+='<div class="causaWrap">'+
-               '<div class="causa'+mC.cls+'"><span class="nivTag nivTag1">causa</span>'+
-               '<span>'+esc(cz.txt)+'</span>'+mC.tag+
-               '<button onclick="quitarCausa('+ci+','+idx+')">×</button></div>'+
+               '<div class="nodo nv1'+mC.cls+'">'+
+               '<span class="nivTag nivTag1">causa</span>'+
+               '<span class="nodoTxt">'+esc(cz.txt)+'</span>'+mC.tag+
+               '<button class="nodoX" title="Quitar" onclick="quitarCausa('+ci+','+idx+')">×</button></div>'+
                '<div class="pqFila">'+
                '<button type="button" class="pqAbrir'+(pqAbierta?' on':'')+'" onclick="'+
                (pqAbierta?'pqCerrar()':'pqAbrir('+ci+','+idx+')')+'">'+
@@ -1722,7 +1788,7 @@ function render(){
                (nPq ? '<span class="pqCont">'+nPq+' porqué'+(nPq>1?'s':'')+' guardado'+(nPq>1?'s':'')+'</span>' : '')+
                '</div>'+
                (pqAbierta ? '<div class="pqAqui">la cadena se abre debajo del diagrama ↓</div>' : '')+
-               '<div class="subList">'+subs+
+               '<div class="rama rama2">'+subs+
                '<input class="addInput addSub" placeholder="'+
                (subsDe(cz).length ? '+ otra subcausa de esta causa' : '+ subcausa \u00b7 nivel 2 (¿por qué ocurre la causa?)')+'" '+
                'onkeydown="if(event.key===\'Enter\'){var v=this.value;this.value=\'\';if(v.trim())agregarSub('+ci+','+idx+',v);}" onblur="var v=this.value;this.value=\'\';if(v.trim())agregarSub('+ci+','+idx+',v);"></div>'+
@@ -1737,7 +1803,7 @@ function render(){
              '<button class="catDel" title="Eliminar categoría" onclick="quitarCategoria('+ci+')">×</button></div>'+
              (plegada
                ? '<div class="catResumen" onclick="plegarCat('+ci+')">'+esc(cuentaCat(cat))+' · pulsa para abrir</div>'
-               : items+
+               : '<div class="rama rama1">'+items+'</div>'+
                  '<input class="addInput" style="width:100%;" placeholder="+ causa principal" '+
                  'onkeydown="if(event.key===\'Enter\'){var v=this.value;this.value=\'\';if(v.trim())agregarCausa('+ci+',v);}" onblur="var v=this.value;this.value=\'\';if(v.trim())agregarCausa('+ci+',v);">')+
              '</div>';
@@ -1745,7 +1811,7 @@ function render(){
     var efectoSugerido = S.problemaIdentificado || S.probConsecuencias || S.probMagnitud || '';
   var conseSugerida = S.probConsecuencias || '';
     var efectoVal = S.efectoCentral || efectoSugerido;
-    h='<div class="card">'+
+    h='<div class="card ishiAncho">'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
       '<h2 style="margin:0;">06 · Diagrama de Ishikawa</h2>'+
       '<button type="button" class="ejBtn" onclick="excelIshikawa()">↓ descargar Excel</button></div>'+
