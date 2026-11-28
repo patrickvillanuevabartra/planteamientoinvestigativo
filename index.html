@@ -247,6 +247,14 @@
            padding:5px 10px;font-size:13.5px;color:#8a4a1f;}
   .priChip b{color:var(--amber);margin-right:5px;}
   /* ¿Por qué? ¿Por qué? — cadena hasta la causa raíz */
+  .catPleg{background:none;border:none;color:var(--teal);font-size:15px;
+           padding:0 4px;line-height:1;flex-shrink:0;}
+  .catBox.plegada{padding-bottom:10px;}
+  .catResumen{font-size:12.5px;color:#8a948f;padding:7px 2px 0;cursor:pointer;}
+  .catResumen:hover{color:var(--teal);}
+  .catAcc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;}
+  .pqAqui{font-size:11.5px;color:var(--teal);margin:5px 0 4px 2px;}
+  .pqDe{font-size:12.5px;color:#6a746f;flex:1;min-width:0;}
   .pqFila{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:5px 0 4px 2px;}
   .pqAbrir{background:none;border:1px solid var(--teal);color:var(--teal);
            border-radius:3px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;
@@ -256,8 +264,9 @@
   .pqCont{font-size:11.5px;color:#8a948f;}
   .pqBox{background:#f6f8f7;border:1px solid #c3ded9;border-radius:7px;
          padding:13px 14px;margin:6px 0 10px;}
-  .pqCab{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  .pqCab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
          font-size:15px;color:var(--teal);}
+  .pqCab>b{flex-shrink:0;}
   .pqTip{margin-top:9px;padding:8px 11px;background:#fff;border-left:3px solid var(--teal);
          border-radius:0 4px 4px 0;font-size:13px;color:#4a5a60;line-height:1.5;}
   .pqChain{display:flex;flex-direction:column;margin-top:12px;}
@@ -1712,20 +1721,26 @@ function render(){
                (pqAbierta?'cerrar ¿por qué?':'¿por qué? ¿por qué?')+'</button>'+
                (nPq ? '<span class="pqCont">'+nPq+' porqué'+(nPq>1?'s':'')+' guardado'+(nPq>1?'s':'')+'</span>' : '')+
                '</div>'+
-               (pqAbierta ? pqHTML(cz) : '')+
+               (pqAbierta ? '<div class="pqAqui">la cadena se abre debajo del diagrama ↓</div>' : '')+
                '<div class="subList">'+subs+
                '<input class="addInput addSub" placeholder="'+
                (subsDe(cz).length ? '+ otra subcausa de esta causa' : '+ subcausa \u00b7 nivel 2 (¿por qué ocurre la causa?)')+'" '+
                'onkeydown="if(event.key===\'Enter\'){var v=this.value;this.value=\'\';if(v.trim())agregarSub('+ci+','+idx+',v);}" onblur="var v=this.value;this.value=\'\';if(v.trim())agregarSub('+ci+','+idx+',v);"></div>'+
                '</div>';
       });
-      boxes+='<div class="catBox">'+
+      var plegada = !!CAT_PLEG[cat];
+      boxes+='<div class="catBox'+(plegada?' plegada':'')+'">'+
              '<div class="catTitleRow">'+
+             '<button class="catPleg" title="'+(plegada?'Desplegar':'Plegar')+' esta categoría" '+
+             'onclick="plegarCat('+ci+')">'+(plegada?'▸':'▾')+'</button>'+
              '<input class="catEdit" value="'+esc(cat)+'" onchange="renombrarCategoria('+ci+',this.value)">'+
              '<button class="catDel" title="Eliminar categoría" onclick="quitarCategoria('+ci+')">×</button></div>'+
-             items+
-             '<input class="addInput" style="width:100%;" placeholder="+ causa principal" '+
-             'onkeydown="if(event.key===\'Enter\'){var v=this.value;this.value=\'\';if(v.trim())agregarCausa('+ci+',v);}" onblur="var v=this.value;this.value=\'\';if(v.trim())agregarCausa('+ci+',v);"></div>';
+             (plegada
+               ? '<div class="catResumen" onclick="plegarCat('+ci+')">'+esc(cuentaCat(cat))+' · pulsa para abrir</div>'
+               : items+
+                 '<input class="addInput" style="width:100%;" placeholder="+ causa principal" '+
+                 'onkeydown="if(event.key===\'Enter\'){var v=this.value;this.value=\'\';if(v.trim())agregarCausa('+ci+',v);}" onblur="var v=this.value;this.value=\'\';if(v.trim())agregarCausa('+ci+',v);">')+
+             '</div>';
     });
     var efectoSugerido = S.problemaIdentificado || S.probConsecuencias || S.probMagnitud || '';
   var conseSugerida = S.probConsecuencias || '';
@@ -1802,7 +1817,13 @@ function render(){
       '<p class="note" style="font-size:12px;margin:6px 0 0;">Importa sobre todo en el Pareto: si mides la consecuencia y su causa como si fueran dos causas distintas, cuentas el mismo problema dos veces y se te va la prioridad al s\u00edntoma.</p></div>'+
 
       leyendaPrior()+
+      '<div class="catAcc">'+
+      '<button type="button" class="ejBtn" onclick="plegarTodas(true)">plegar todas</button>'+
+      '<button type="button" class="ejBtn" onclick="plegarTodas(false)">desplegar todas</button>'+
+      '<span class="note" style="margin:0;font-size:12px;">pliega las categorías que no estés trabajando</span>'+
+      '</div>'+
       '<div class="grid6" style="margin-top:16px;">'+boxes+'</div>'+
+      (PQ_ABIERTO ? pqHTML(pqCausaAbierta()) : '')+
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">'+
       '<button class="btnMini" onclick="agregarCategoria()">+ añadir categoría</button>'+
       '<button class="btnMini" onclick="descargarIshikawa()">⬇ descargar diagrama (PNG)</button></div>'+
@@ -3102,6 +3123,10 @@ function pqAbrir(ci, idx){
     PQ = [{ q:'¿Por qué ocurre ' + String(cz.txt||'').toLowerCase() + '?', a:'', auto:false }];
   }
   render();
+  setTimeout(function(){
+    var el = document.getElementById('pqBox');
+    if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+  }, 60);
 }
 
 function pqCerrar(){ pqGuardar(); PQ_ABIERTO = null; PQ = []; render(); }
@@ -3172,10 +3197,47 @@ function pqEtiquetaNivel(i, total){
   return '<span class="pqNivNota">irá al diagrama como <span class="nivTag '+niv[0]+'">'+niv[1]+'</span></span>';
 }
 
+/* El panel ya no vive dentro de la columna de su categoría: ahí quedaba a un
+   tercio del ancho y la cadena era ilegible. Ahora se dibuja debajo del
+   diagrama, a todo el ancho, y esta función dice de qué causa es. */
+/* Plegado de categorías. Es estado de vista, no del planteamiento: no se
+   guarda en QuintaDB ni viaja en la estructura. */
+var CAT_PLEG = {};
+
+function plegarCat(ci){
+  var cat = catNombre(ci);
+  CAT_PLEG[cat] = !CAT_PLEG[cat];
+  render();
+}
+function plegarTodas(v){
+  S.categorias.forEach(function(c){ CAT_PLEG[c] = v; });
+  render();
+}
+function cuentaCat(cat){
+  var nc = (S.causas[cat]||[]).length, ns = 0, nr = 0;
+  (S.causas[cat]||[]).forEach(function(cz){
+    subsDe(cz).forEach(function(sb){ ns++; nr += (sb.subs||[]).length; });
+  });
+  var p = [];
+  if(nc) p.push(nc + (nc===1?' causa':' causas'));
+  if(ns) p.push(ns + (ns===1?' subcausa':' subcausas'));
+  if(nr) p.push(nr + (nr===1?' raíz':' raíces'));
+  return p.join(' · ') || 'vacía';
+}
+
+function pqCausaAbierta(){
+  if(!PQ_ABIERTO) return null;
+  var cat = catNombre(PQ_ABIERTO.ci);
+  var cz = (S.causas[cat]||[])[PQ_ABIERTO.idx];
+  if(cz) cz._cat = cat;
+  return cz;
+}
+
 function pqHTML(cz){
   var n = PQ.length;
   var h = '<div class="pqBox" id="pqBox">';
   h += '<div class="pqCab"><b>¿Por qué? ¿Por qué?</b>'+
+       '<span class="pqDe">'+esc((cz&&cz._cat)||'')+' · '+esc((cz&&cz.txt)||'')+'</span>'+
        '<span style="display:flex;gap:7px;">'+
        '<button type="button" class="ejBtn" onclick="toggleEj(\'pqparam\')">parámetros de redacción</button>'+
        '<button type="button" class="ejBtn" onclick="pqCerrar()">cerrar</button></span></div>';
