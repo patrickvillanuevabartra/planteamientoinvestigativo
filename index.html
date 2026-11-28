@@ -140,6 +140,13 @@
   .parTable th{background:var(--ink);color:#fff;font-family:'Poppins',sans-serif;font-weight:500;font-size:12px;padding:8px;text-align:left;}
   .parTable th:not(:first-child){text-align:center;}
   .parTable td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top;}
+  .parTable .prTitulo{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+  .parTable .prRuta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;}
+  .parTable .prTramo{display:inline-flex;align-items:baseline;gap:5px;}
+  .parTable .prEt{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;
+                  font-weight:700;color:#a8b0aa;}
+  .parTable .prVal{font-size:12.5px;color:#6a746f;}
+  .parTable .prFlecha{color:#c4ccc6;font-size:14px;}
   .parTable .prMeta{font-size:11px;color:#8a948f;margin-top:2px;}
   .parTable .prRow{background:#eef5f4;}
   .freqInp{width:64px;text-align:center;padding:4px;font-size:13px;}
@@ -224,6 +231,67 @@
   .btnDel:hover{background:#fbf1ee;}
   /* Cada nivel con su etiqueta, sangría y color: se ve de un vistazo en cuál
      se está y que solo hay tres. */
+  /* Resaltado de lo priorizado en el Pareto. El contraste es fuerte a
+     propósito: tiene que verse de un vistazo entre decenas de causas. */
+  .causa.esPrior,.subcausa.esPrior{background:#fbf4ee;border-color:var(--amber);
+                                   box-shadow:inset 3px 0 0 var(--amber);}
+  .causa.esPrior>span,.subcausa.esPrior>span{color:#8a4a1f;font-weight:600;}
+  .causa.enRuta,.subcausa.enRuta{box-shadow:inset 3px 0 0 #e8d3c3;}
+  .priTag{flex-shrink:0;margin-left:auto;background:var(--amber);color:#fff;
+          font-size:10.5px;font-weight:700;letter-spacing:.06em;
+          border-radius:99px;padding:2px 8px;}
+  .priLeyenda{background:#fbf4ee;border:1px solid var(--amber);border-radius:6px;
+              padding:12px 14px;margin-top:16px;}
+  .priChips{display:flex;flex-wrap:wrap;gap:7px;margin-top:7px;}
+  .priChip{background:#fff;border:1px solid #e0c3bb;border-radius:5px;
+           padding:5px 10px;font-size:13.5px;color:#8a4a1f;}
+  .priChip b{color:var(--amber);margin-right:5px;}
+  /* ¿Por qué? ¿Por qué? — cadena hasta la causa raíz */
+  .pqFila{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:5px 0 4px 2px;}
+  .pqAbrir{background:none;border:1px solid var(--teal);color:var(--teal);
+           border-radius:3px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;
+           padding:3px 9px;}
+  .pqAbrir:hover{background:#eef5f4;}
+  .pqAbrir.on{background:var(--teal);color:#fff;}
+  .pqCont{font-size:11.5px;color:#8a948f;}
+  .pqBox{background:#f6f8f7;border:1px solid #c3ded9;border-radius:7px;
+         padding:13px 14px;margin:6px 0 10px;}
+  .pqCab{display:flex;justify-content:space-between;align-items:center;gap:10px;
+         font-size:15px;color:var(--teal);}
+  .pqTip{margin-top:9px;padding:8px 11px;background:#fff;border-left:3px solid var(--teal);
+         border-radius:0 4px 4px 0;font-size:13px;color:#4a5a60;line-height:1.5;}
+  .pqChain{display:flex;flex-direction:column;margin-top:12px;}
+  .pqStep{display:flex;gap:12px;align-items:flex-start;background:#fff;
+          border:1px solid var(--line);border-left:4px solid var(--teal);
+          border-radius:7px;padding:12px 14px;}
+  .pqNum{flex:0 0 auto;width:34px;height:34px;border-radius:50%;background:var(--teal);
+         color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;
+         justify-content:center;}
+  .pqBody{flex:1;min-width:0;}
+  .pqBody label{margin:8px 0 3px;}
+  .pqBody textarea{min-height:58px;}
+  .pqH{display:flex;justify-content:space-between;align-items:center;gap:10px;
+       font-size:13.5px;font-weight:600;color:var(--ink);}
+  .pqRm{background:none;border:1px solid #e0c3bb;color:#9a3b2c;border-radius:4px;
+        padding:2px 8px;font-size:11.5px;}
+  .pqRm:hover{background:#fbf1ee;}
+  .pqAuto{font-size:12px;color:var(--teal);margin-top:3px;}
+  .pqFlecha{display:flex;align-items:center;gap:10px;margin:3px 0 3px 17px;
+            padding:6px 0 6px 18px;font-size:12.5px;color:#8a948f;
+            border-left:2px dashed var(--teal);}
+  .pqFlecha span{font-size:17px;color:var(--teal);font-weight:700;margin-left:-29px;
+                 background:#f6f8f7;padding:0 4px;}
+  .pqNivs{display:flex;flex-direction:column;gap:7px;margin-top:8px;}
+  .pqNiv{display:flex;align-items:flex-start;gap:9px;font-size:13px;
+         color:#4a5a60;line-height:1.5;}
+  .pqNivNota{font-size:11.5px;color:#8a948f;font-weight:400;text-transform:none;
+             letter-spacing:0;margin-left:8px;}
+  .pqAviso{background:#fbf1ee;border:1px solid #e0c3bb;border-left:3px solid #b4552f;
+           border-radius:0 4px 4px 0;padding:7px 10px;margin-top:6px;
+           font-size:12.5px;color:#8a3b2c;line-height:1.5;}
+  .pqAcc{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px;}
+  .pqAcc .btnMini[disabled]{opacity:.45;cursor:not-allowed;}
+  @media(max-width:600px){ .pqStep{padding:10px;gap:9px;} .pqNum{width:28px;height:28px;font-size:14px;} }
   .nivTag{flex-shrink:0;font-size:9px;letter-spacing:.08em;text-transform:uppercase;
           font-weight:700;border-radius:99px;padding:2px 6px;margin-right:7px;}
   .nivTag1{background:#f8ece6;color:#b4552f;}
@@ -1617,22 +1685,34 @@ function render(){
           var raices = sb.subs||[];
           var s2='';
           raices.forEach(function(x,xi){
-            s2+='<div class="subcausa raiz"><span class="nivTag nivTag3">raíz</span>'+
-                '<span>'+esc(x)+'</span>'+
+            var mR = marcaPrior(cat, cz.txt, sb.txt, x);
+            s2+='<div class="subcausa raiz'+mR.cls+'"><span class="nivTag nivTag3">raíz</span>'+
+                '<span>'+esc(x)+'</span>'+mR.tag+
                 '<button onclick="quitarSub2('+ci+','+idx+','+si+','+xi+')">×</button></div>';
           });
-          subs+='<div class="subWrap"><div class="subcausa">'+
-                '<span class="nivTag nivTag2">sub</span><span>'+esc(sb.txt)+'</span>'+
+          var mS = marcaPrior(cat, cz.txt, sb.txt, '');
+          subs+='<div class="subWrap"><div class="subcausa'+mS.cls+'">'+
+                '<span class="nivTag nivTag2">sub</span><span>'+esc(sb.txt)+'</span>'+mS.tag+
                 '<button onclick="quitarSub('+ci+','+idx+','+si+')">×</button></div>'+
                 '<div class="raizList">'+s2+
                 '<input class="addInput addRaiz" placeholder="'+
                 (raices.length ? '+ otra causa raíz de esta subcausa' : '+ causa raíz \u00b7 nivel 3 (¿por qué ocurre la subcausa?)')+'" '+
                 'onkeydown="if(event.key===\'Enter\'){var v=this.value;this.value=\'\';if(v.trim())agregarSub2('+ci+','+idx+','+si+',v);}" onblur="var v=this.value;this.value=\'\';if(v.trim())agregarSub2('+ci+','+idx+','+si+',v);"></div></div>';
         });
+        var mC = marcaPrior(cat, cz.txt, '', '');
+        var pqAbierta = PQ_ABIERTO && PQ_ABIERTO.ci===ci && PQ_ABIERTO.idx===idx;
+        var nPq = (cz.porques||[]).length;
         items+='<div class="causaWrap">'+
-               '<div class="causa"><span class="nivTag nivTag1">causa</span>'+
-               '<span>'+esc(cz.txt)+'</span>'+
+               '<div class="causa'+mC.cls+'"><span class="nivTag nivTag1">causa</span>'+
+               '<span>'+esc(cz.txt)+'</span>'+mC.tag+
                '<button onclick="quitarCausa('+ci+','+idx+')">×</button></div>'+
+               '<div class="pqFila">'+
+               '<button type="button" class="pqAbrir'+(pqAbierta?' on':'')+'" onclick="'+
+               (pqAbierta?'pqCerrar()':'pqAbrir('+ci+','+idx+')')+'">'+
+               (pqAbierta?'cerrar ¿por qué?':'¿por qué? ¿por qué?')+'</button>'+
+               (nPq ? '<span class="pqCont">'+nPq+' porqué'+(nPq>1?'s':'')+' guardado'+(nPq>1?'s':'')+'</span>' : '')+
+               '</div>'+
+               (pqAbierta ? pqHTML(cz) : '')+
                '<div class="subList">'+subs+
                '<input class="addInput addSub" placeholder="'+
                (subsDe(cz).length ? '+ otra subcausa de esta causa' : '+ subcausa \u00b7 nivel 2 (¿por qué ocurre la causa?)')+'" '+
@@ -1684,7 +1764,7 @@ function render(){
       '<p class="note" style="margin:4px 0 0;font-size:12px;">Es el efecto observable que evidencia el problema (aparece como recuadro junto a la cabeza del pescado). <b>No es la solución:</b> el ciclo pasado un grupo escribió aquí «Reducir los tiempos mediante Lean Manufacturing», que es lo que se propone hacer, no lo que el problema provoca. Va algo como «Insatisfacción de clientes y pérdida de ventas por incumplir los plazos comprometidos».</p>'+
 
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:14px;">'+
-      '<p class="note" style="margin:0;">Al escribir cada causa, describe <b>algo que ocurre</b>, no algo que falta.</p>'+
+      '<p class="note" style="margin:0;">Al escribir cada causa, describe <b>algo que ocurre</b>, no algo que falta. Si no sabes cómo bajar de una causa a su raíz, usa el <b>¿por qué? ¿por qué?</b> que aparece bajo cada una.</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'red\')">gu\u00eda de redacci\u00f3n</button></div>'+
       '<div class="ejBox" id="ej_red" style="display:none;">'+
       '<b>Evita las causas escritas en negativo.</b> \u201cFalta de\u2026\u201d, \u201cNo hay\u2026\u201d o \u201cAusencia de\u2026\u201d nombran lo que <i>no</i> existe, y eso no se puede observar ni contar. Si la reescribes como un hecho que ocurre, puedes medir su frecuencia en el Pareto (paso 7) y sabr\u00e1s exactamente qu\u00e9 corregir.'+
@@ -1721,6 +1801,7 @@ function render(){
       '<p style="margin-top:14px;"><b>Y no confundas la consecuencia con la causa.</b> Si algo ocurre <i>porque</i> pasa otra cosa que ya est\u00e1 en tu diagrama, es un efecto intermedio, no una causa. En el caso: la <i>demora en las aprobaciones</i> ocurre porque cada \u00e1rea aplica criterios distintos y porque el tr\u00e1mite depende de varias \u00e1reas a la vez. Se corrige eso; la demora cede sola.</p>'+
       '<p class="note" style="font-size:12px;margin:6px 0 0;">Importa sobre todo en el Pareto: si mides la consecuencia y su causa como si fueran dos causas distintas, cuentas el mismo problema dos veces y se te va la prioridad al s\u00edntoma.</p></div>'+
 
+      leyendaPrior()+
       '<div class="grid6" style="margin-top:16px;">'+boxes+'</div>'+
       '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">'+
       '<button class="btnMini" onclick="agregarCategoria()">+ añadir categoría</button>'+
@@ -1740,7 +1821,8 @@ function render(){
       var pacum = total? (acum/total*100):0;
       var en80 = pacum<=80 || idx===0;
       rows+='<tr class="'+(f.priorizada?'prRow':'')+'">'+
-        '<td>'+esc(f.etiqueta)+'<div class="prMeta">'+esc(f.meta)+'</div></td>'+
+        '<td><div class="prTitulo"><span class="nivTag '+nivelDe(f)[1]+'">'+nivelDe(f)[0]+'</span>'+
+        '<span>'+esc(f.etiqueta)+'</span></div>'+rutaPareto(f)+'</td>'+
         '<td style="text-align:center;"><input type="number" min="0" class="freqInp" value="'+f.freq+'" '+
           'onchange="setFreq(\''+f.key+'\',this.value)"></td>'+
         '<td style="text-align:center;">'+pct.toFixed(1)+'%</td>'+
@@ -1801,7 +1883,7 @@ function render(){
       '</tbody></table>'+
       'Las <b>3 causas críticas (75%)</b>, resaltadas, son las mismas que aparecen en ámbar en el Ishikawa del paso 6. De ahí salen los 3 problemas específicos, cada uno con su herramienta: BPMN, automatización (RPA + ERP) y KPIs bajo SCOR.'+
       '<p class="note" style="font-size:12px;margin:8px 0 0;">El Pareto se calcula <b>sobre las causas de tu Ishikawa</b>, no sobre una lista aparte. Si el texto de una fila no coincide con el del Ishikawa, es que algo se reescribió por el camino.</p></div>'+
-      '<table class="parTable"><thead><tr><th>'+(porSubcausa()?'Subcausa':'Causa')+' (de tu Ishikawa)</th><th>Frec.</th><th>%</th><th>% acum.</th><th>Pareto</th></tr></thead>'+
+      '<table class="parTable"><thead><tr><th>'+mayus(rotuloNivel())+' que se mide <span style="font-weight:400;text-transform:none;letter-spacing:0;">\u00b7 y de d\u00f3nde viene en tu Ishikawa</span></th><th>Frec.</th><th>%</th><th>% acum.</th><th>Pareto</th></tr></thead>'+
       '<tbody>'+rows+'</tbody></table>'+
       '<div class="blockLbl" style="margin-top:20px;">\u25c6 Selecciona las 3 '+rotuloNivel(true)+' priorizadas</div>'+
       '<p class="note">Sugerencia: elige las 3 de mayor frecuencia (las del 80%). Puedes ajustar con criterio.</p>'+
@@ -2403,6 +2485,27 @@ function panelAyudaIA(){
   return h;
 }
 
+/* Igual que copiarPromptIA pero para cualquier cuadro: los porqués generan uno
+   por cada eslabón, así que el id no puede estar fijo. */
+function copiarPrompt(id){
+  var ta = document.getElementById(id);
+  if(!ta) return;
+  function ok(){ toast('Indicación copiada — pégala en la IA que prefieras'); }
+  function manual(){
+    try {
+      ta.removeAttribute('readonly');
+      ta.focus(); ta.select();
+      var hecho = document.execCommand('copy');
+      ta.setAttribute('readonly','readonly');
+      if(hecho){ ok(); return; }
+    } catch(e){}
+    toast('Selecciona el texto del cuadro y cópialo con Ctrl+C', true);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(ok, manual);
+  } else { manual(); }
+}
+
 function copiarPromptIA(){
   var ta = document.getElementById('f_promptIA');
   if(!ta) return;
@@ -2861,6 +2964,406 @@ function wrapText(ctx,text,cx,cy,maxW,lh,maxLines){
   var startY=cy-((lines.length-1)*lh)/2;
   lines.forEach(function(ln,i){ ctx.fillText(ln,cx,startY+i*lh); });
 }
+/* ── Marcado de lo priorizado en el Pareto ──
+   Las tres causas elegidas en el paso 7 se resaltan aquí, en el árbol, para
+   que el grupo vea sobre cuáles va a trabajar sin tener que ir y volver al
+   Pareto. Devuelve 1, 2 o 3 según el orden en que se priorizaron, o 0. */
+/* La fila del Pareto mostraba su origen como «MANO DE OBRA · SOLICITUD CON
+   INFORMACIÓN AMBIGÜA · FALTA DE DATOS TÉCNICOS»: tres textos en mayúsculas
+   separados por puntos, sin forma de saber cuál era la categoría, cuál la
+   causa y cuál la subcausa. Ahora cada tramo lleva su rótulo. */
+function rutaPareto(f){
+  var tramos = [['categoría', f.categoria]];
+  if(f.causa && (f.sub || f.sub2)) tramos.push(['causa', f.causa]);
+  if(f.sub && f.sub2)              tramos.push(['subcausa', f.sub]);
+
+  return '<div class="prRuta">' + tramos.map(function(t){
+    return '<span class="prTramo"><span class="prEt">'+t[0]+'</span>'+
+           '<span class="prVal">'+esc(t[1]||'—')+'</span></span>';
+  }).join('<span class="prFlecha">\u203a</span>') + '</div>';
+}
+
+/* Qué nivel es el elemento que se está midiendo, para rotularlo delante */
+function nivelDe(f){
+  if(f.sub2) return ['raíz','nivTag3'];
+  if(f.sub)  return ['sub','nivTag2'];
+  return ['causa','nivTag1'];
+}
+
+/* ═══════════ ¿Por qué? ¿Por qué? — cadena hasta la causa raíz ═══════════
+   Tomado del aplicativo de Acciones Correctivas, adaptado al Ishikawa: allá la
+   cadena termina en un campo de causa raíz; aquí termina volcándose al árbol,
+   que tiene tres niveles. Cada respuesta se convierte en la siguiente pregunta.
+   La IA no decide: redacta una indicación que el alumno lleva al asistente que
+   preifera, igual que la ayuda de la línea de investigación. */
+var PQ = [];                 // [{q, a, auto}]
+var PQ_ABIERTO = null;       // {ci, idx} de la causa que tiene la cadena abierta
+var PQ_MAX = 7;
+
+function pqLimpia(a){
+  return String(a||'').trim().replace(/^porque\s*/i,'').replace(/[.\s]+$/,'');
+}
+/* La respuesta se convierte en la pregunta siguiente: ese es el método */
+function pqDerivar(a){
+  var t = pqLimpia(a);
+  if(!t) return '';
+  return '¿Por qué ' + t.charAt(0).toLowerCase() + t.slice(1) + '?';
+}
+
+/* ── Parámetros de formulación ──
+   Lo que la rúbrica exige de cada nivel. Antes vivía solo en la guía de
+   redacción del paso 6, lejos del momento en que el alumno escribe; aquí
+   aparece dentro de la cadena, que es donde se decide la redacción. */
+var PQ_NIVELES = [
+  ['nivTag1','causa',
+   'Hecho observable dentro de su categoría. No un juicio («gestión ineficiente») ni una cifra del problema.'],
+  ['nivTag2','subcausa',
+   'Explica <b>por qué ocurre</b> la causa. Más concreta que ella: si se pudiera observar un día de trabajo, se vería.'],
+  ['nivTag3','raíz',
+   'Debe ser <b>accionable</b>: nombra algo que se puede corregir. Compruébalo con dos preguntas: si lo corrijo, ¿deja de repetirse? y ¿la empresa puede actuar sobre esto?']
+];
+
+/* Pares reales de los trabajos evaluados el ciclo pasado. Son los mismos que
+   la rúbrica penalizó en el criterio de sesgo de solución. */
+var PQ_EJEMPLOS = [
+  ['Falta de integración de la información entre los sistemas',
+   'Los sistemas de compras y de seguimiento operan sin interfaz compartida'],
+  ['No se han definido indicadores de desempeño',
+   'El desempeño del proceso se evalúa por percepción, sin ningún indicador'],
+  ['Ausencia de formalización en los procedimientos de almacenamiento',
+   'Cada operario almacena según su propio criterio, sin documento que lo fije'],
+  ['Criterios no definidos para la asignación de ubicaciones',
+   'Las ubicaciones se asignan según el criterio del operario de turno']
+];
+
+/* Fórmulas que delatan una solución disfrazada de causa, y el aviso de cada
+   una. Se revisa mientras el alumno escribe: corregirlo después, al llegar al
+   Pareto, obliga a rehacer el diagrama entero. */
+var PQ_ALERTAS = [
+  [/\b(falta|ausencia|carencia|inexistencia|falencia)\s+de\b/i,
+   'Empieza nombrando <b>lo que falta</b>. Eso ya es la solución que quieres implementar. Describe qué ocurre hoy en su lugar.'],
+  [/\bno\s+(hay|existe|existen|se\s+cuenta|cuentan?|tiene[n]?|dispone[n]?|se\s+ha[n]?\s+definido|están?\s+definid)/i,
+   'Está escrita como una <b>ausencia</b>. Dilo en positivo: ¿qué se hace hoy, y cómo?'],
+  [/\bcarece[n]?\s+de\b|\bsin\s+que\s+exista\b/i,
+   'Está escrita como una <b>ausencia</b>. Describe el estado actual, no lo que no está.'],
+  [/\b(culpa|negligencia|descuido|desinter[eé]s|irresponsabilidad|olvid[oó]|no\s+quiso|mala\s+fe)\b/i,
+   'Señala a <b>una persona</b>. La rúbrica pide fallas del proceso o del sistema: ¿qué permitió que eso pasara?'],
+  [/\b(se\s+debe|hay\s+que|se\s+debería|habría\s+que|es\s+necesario)\s+\w+/i,
+   'Esto es <b>lo que propones hacer</b>, no la causa. Guárdalo para el paso 9; aquí va lo que ocurre.']
+];
+
+function pqAlerta(txt){
+  var t = String(txt||'').trim();
+  if(t.length < 6) return '';
+  for(var i=0;i<PQ_ALERTAS.length;i++){
+    if(PQ_ALERTAS[i][0].test(t)){
+      return '<div class="pqAviso">⚠ '+PQ_ALERTAS[i][1]+'</div>';
+    }
+  }
+  return '';
+}
+
+/* Qué nivel del diagrama ocupará cada eslabón al llevarlo al árbol */
+function pqNivelDe(i, total){
+  if(i === 0) return PQ_NIVELES[1];                 // primera respuesta → subcausa
+  if(i === total-1 && total > 1) return PQ_NIVELES[2]; // última → causa raíz
+  return null;                                       // intermedio: no entra al árbol
+}
+
+function pqParametros(){
+  var h = '<div class="ejBox" id="ej_pqparam" style="display:none;">';
+  h += '<b>Qué se le pide a cada nivel</b>';
+  h += '<div class="pqNivs">';
+  PQ_NIVELES.forEach(function(n){
+    h += '<div class="pqNiv"><span class="nivTag '+n[0]+'">'+n[1]+'</span><span>'+n[2]+'</span></div>';
+  });
+  h += '</div>';
+  h += '<p class="note" style="font-size:12.5px;margin:10px 0 0;"><b>La regla que más puntaje costó el ciclo pasado:</b> '+
+       'ninguna respuesta debe empezar por «falta de», «ausencia de», «no existe», «no hay» ni «carece de». '+
+       'Eso nombra la solución, no la causa. Tres de cada cuatro grupos perdieron aquí.</p>';
+  h += '<table class="ejParTable" style="margin-top:9px;"><thead><tr><th>Así lo escribieron</th><th>Así se mide y se corrige</th></tr></thead><tbody>';
+  PQ_EJEMPLOS.forEach(function(e){
+    h += '<tr><td>'+esc(e[0])+'</td><td>'+esc(e[1])+'</td></tr>';
+  });
+  h += '</tbody></table>';
+  h += '<p class="note" style="font-size:12px;margin:7px 0 0;">Casos reales de los trabajos del ciclo pasado; las empresas se mantienen en reserva. '+
+       'La tabla completa está en <b>guía de redacción</b>, arriba de las categorías.</p>';
+  return h + '</div>';
+}
+
+function pqAbrir(ci, idx){
+  var cat = catNombre(ci), cz = (S.causas[cat]||[])[idx];
+  if(!cz) return;
+  PQ_ABIERTO = { ci:ci, idx:idx };
+  var guardada = cz.porques;
+  if(guardada && guardada.length){
+    PQ = guardada.map(function(x){ return { q:x.q||'', a:x.a||'', auto:false }; });
+  } else {
+    PQ = [{ q:'¿Por qué ocurre ' + String(cz.txt||'').toLowerCase() + '?', a:'', auto:false }];
+  }
+  render();
+}
+
+function pqCerrar(){ pqGuardar(); PQ_ABIERTO = null; PQ = []; render(); }
+
+/* La cadena se guarda en la propia causa: sirve para sustentar el diagrama */
+function pqGuardar(){
+  if(!PQ_ABIERTO) return;
+  var cz = (S.causas[catNombre(PQ_ABIERTO.ci)]||[])[PQ_ABIERTO.idx];
+  if(!cz) return;
+  var llenos = PQ.filter(function(x){ return x.q.trim() || x.a.trim(); });
+  cz.porques = llenos.map(function(x){ return { q:x.q.trim(), a:x.a.trim() }; });
+}
+
+function pqSet(i, campo, v){
+  if(!PQ[i]) return;
+  PQ[i][campo] = v;
+  if(campo === 'q'){ PQ[i].auto = false; return; }
+  /* Al responder, la pregunta siguiente se escribe sola si no se tocó */
+  var sig = PQ[i+1];
+  if(sig && (sig.auto || !sig.q.trim())){
+    sig.q = pqDerivar(v); sig.auto = true;
+    var el = document.getElementById('pq_q'+(i+1));
+    if(el) el.value = sig.q;
+  }
+  var av = document.getElementById('pqAv'+i);
+  if(av) av.innerHTML = pqAlerta(v);
+  var btn = document.getElementById('pqLlevar');
+  if(btn && i === PQ.length-1) btn.disabled = !v.trim();
+}
+
+function pqAgregar(){
+  if(PQ.length >= PQ_MAX) return;
+  PQ.push({ q: pqDerivar(PQ[PQ.length-1].a), a:'', auto:true });
+  pqGuardar(); render();
+  var t = document.getElementById('pq_a'+(PQ.length-1));
+  if(t){ t.scrollIntoView({block:'center',behavior:'smooth'}); t.focus(); }
+}
+
+function pqQuitar(i){
+  PQ.splice(i,1);
+  if(!PQ.length) PQ = [{ q:'', a:'', auto:false }];
+  if(PQ[i] && PQ[i].auto) PQ[i].q = pqDerivar(PQ[i-1] ? PQ[i-1].a : '');
+  pqGuardar(); render();
+}
+
+/* Pista que cambia según dónde va la cadena. Sustituye al personaje del otro
+   aplicativo: aquí la orientación va en la nota, sin mascota. */
+function pqPista(){
+  var n = PQ.length, ult = PQ[n-1], lleno = ult && ult.a.trim();
+  if(!PQ[0].q.trim() && !PQ[0].a.trim())
+    return 'Empieza preguntando por qué ocurre la causa y responde en «Porque…».';
+  if(!lleno)
+    return 'Escribe la respuesta del porqué ' + n + '. En cuanto la escribas, se convierte sola en la pregunta siguiente.';
+  if(n < 3)
+    return 'Pulsa <b>«preguntar otro porqué»</b>: la siguiente pregunta ya queda escrita con tu respuesta. Puedes ajustarla si suena rara.';
+  if(n < PQ_MAX)
+    return '¿Ya llegaste al fondo? Pregúntate: <i>si corrijo esto, ¿el problema deja de repetirse?</i> y <i>¿la empresa puede actuar sobre esto?</i> Si las dos son «sí», llévalo al diagrama.';
+  return 'Llegaste a ' + PQ_MAX + ' porqués. Elige los eslabones que mejor expliquen el fondo y llévalos al diagrama.';
+}
+
+/* Dice, junto a cada respuesta, qué lugar ocupará en el diagrama y qué se le
+   exige ahí. Un eslabón intermedio se avisa como tal: no entra al árbol. */
+function pqEtiquetaNivel(i, total){
+  var niv = pqNivelDe(i, total);
+  if(!niv){
+    return '<span class="pqNivNota">eslabón intermedio · queda en la cadena, no en el diagrama</span>';
+  }
+  return '<span class="pqNivNota">irá al diagrama como <span class="nivTag '+niv[0]+'">'+niv[1]+'</span></span>';
+}
+
+function pqHTML(cz){
+  var n = PQ.length;
+  var h = '<div class="pqBox" id="pqBox">';
+  h += '<div class="pqCab"><b>¿Por qué? ¿Por qué?</b>'+
+       '<span style="display:flex;gap:7px;">'+
+       '<button type="button" class="ejBtn" onclick="toggleEj(\'pqparam\')">parámetros de redacción</button>'+
+       '<button type="button" class="ejBtn" onclick="pqCerrar()">cerrar</button></span></div>';
+  h += '<p class="note" style="font-size:13px;margin:6px 0 0;">Cada respuesta pasa a ser la pregunta siguiente, hasta llegar a la causa de fondo. '+
+       'No tienen que ser exactamente cinco. Busca fallas del <b>proceso o del sistema</b>, no culpables.</p>';
+  h += '<div class="pqTip">'+pqPista()+'</div>';
+  h += pqParametros();
+
+  h += '<div class="pqChain">';
+  PQ.forEach(function(x,i){
+    h += '<div class="pqStep"><div class="pqNum">'+(i+1)+'</div><div class="pqBody">'+
+         '<div class="pqH"><span>Porqué '+(i+1)+(i===0?' · sobre la causa':'')+'</span>'+
+         (n>1 ? '<button type="button" class="pqRm" onclick="pqQuitar('+i+')">✕ quitar</button>' : '')+
+         '</div>'+
+         '<label>Pregunta</label>'+
+         '<textarea id="pq_q'+i+'" rows="2" oninput="pqSet('+i+',\'q\',this.value)" '+
+         'placeholder="¿Por qué …?">'+esc(x.q)+'</textarea>'+
+         (x.auto && x.q ? '<div class="pqAuto">✦ escrita a partir de la respuesta anterior; puedes ajustarla</div>' : '')+
+         '<label>Respuesta'+pqEtiquetaNivel(i, n)+'</label>'+
+         '<textarea id="pq_a'+i+'" rows="2" oninput="pqSet('+i+',\'a\',this.value)" '+
+         'placeholder="Porque …">'+esc(x.a)+'</textarea>'+
+         '<div id="pqAv'+i+'">'+pqAlerta(x.a)+'</div>'+
+         '<div style="margin-top:6px;">'+
+         '<button type="button" class="ejBtn" onclick="toggleEj(\'pqia'+i+'\')">✦ revisar este porqué con IA</button>'+
+         '<span class="note" style="font-size:12px;margin-left:8px;">te dirá si es una causa o todavía un síntoma</span>'+
+         '</div>'+ pqPanelIA(i, cz) +
+         '</div></div>';
+    if(i < n-1) h += '<div class="pqFlecha"><span>↓</span> la respuesta '+(i+1)+' es la pregunta '+(i+2)+'</div>';
+  });
+  h += '</div>';
+
+  var ultima = PQ[n-1] && PQ[n-1].a.trim();
+  h += '<div class="pqAcc">'+
+       (n < PQ_MAX ? '<button type="button" class="ejBtn" onclick="pqAgregar()">＋ preguntar otro porqué</button>' : '')+
+       '<button type="button" class="btnMini" id="pqLlevar" onclick="pqLlevar()"'+(ultima?'':' disabled')+'>★ llevar al diagrama</button>'+
+       '<span class="note" style="margin:0;font-size:12.5px;">'+n+' de 5 porqués sugeridos</span>'+
+       '</div>';
+  h += '<p class="note" style="font-size:12px;margin:8px 0 0;">Al llevarlo al diagrama, la <b>primera respuesta</b> entra como subcausa y la <b>última</b> como causa raíz. '+
+       'Los eslabones intermedios no caben en un diagrama de tres niveles, pero quedan guardados aquí para que puedas sustentar la cadena completa.</p>';
+  return h + '</div>';
+}
+
+/* Indicación para llevar a una IA. No se envía nada: el alumno la copia, la
+   pega donde prefiera y trae la respuesta con sus palabras. */
+function promptPorque(i, cz){
+  var cadena = PQ.slice(0, i+1).map(function(x,k){
+    return (k+1)+'. '+x.q.trim()+' '+x.a.trim();
+  }).join('\n');
+  return 'Actua como asesor metodologico de Ingenieria Industrial.\n\n' +
+    'ESTOY APLICANDO LOS 5 PORQUES SOBRE UNA CAUSA DE MI DIAGRAMA DE ISHIKAWA\n' +
+    'Problema central: ' + (S.efectoCentral || '(sin definir)') + '\n' +
+    'Empresa: ' + (S.empresa || '(sin definir)') + '\n' +
+    'Causa analizada: ' + (cz && cz.txt ? cz.txt : '(sin definir)') + '\n\n' +
+    'CADENA HASTA AHORA\n' + cadena + '\n\n' +
+    'PARAMETROS QUE DEBE CUMPLIR (son los de la rubrica del curso)\n' +
+    '- Ninguna respuesta puede empezar por "falta de", "ausencia de", "no existe", "no hay" ni "carece de": eso nombra la solucion, no la causa.\n' +
+    '- Debe describir algo que OCURRE hoy en el proceso, observable o verificable en un registro.\n' +
+    '- No debe senalar a una persona, sino a una falla del proceso o del sistema.\n' +
+    '- La primera respuesta entrara en mi diagrama como SUBCAUSA: explica por que ocurre la causa.\n' +
+    '- La ultima entrara como CAUSA RAIZ: debe ser accionable, es decir, nombrar algo concreto que se puede corregir.\n' +
+    'Ejemplo de reformulacion correcta: "Falta de integracion de la informacion entre los sistemas" se reescribe como ' +
+    '"Los sistemas de compras y de seguimiento operan sin interfaz compartida".\n\n' +
+    'REVISA EL PORQUE ' + (i+1) + ' Y DIME:\n' +
+    '1. Si mi respuesta explica una CAUSA o todavia describe un SINTOMA (lo que paso, no por que paso).\n' +
+    '2. Si senala a una persona en vez de a una falla del proceso o del sistema.\n' +
+    '3. Si es demasiado general para poder medirla o corregirla.\n' +
+    '4. Como la reescribirias, en una sola oracion, describiendo algo que ocurre (nunca "falta de" ni "no hay").\n' +
+    '5. Que documento o registro de la empresa deberia revisar para confirmarla.\n' +
+    '6. Si ya es la causa de fondo o cual seria la siguiente pregunta "por que".\n\n' +
+    'Se breve y no inventes datos de mi empresa: si falta informacion, dime que me falta.';
+}
+
+function pqPanelIA(i, cz){
+  var enlaces = [['Claude','https://claude.ai/new'],
+                 ['ChatGPT','https://chatgpt.com'],
+                 ['Gemini','https://gemini.google.com']];
+  var h = '<div class="ejBox" id="ej_pqia'+i+'" style="display:none;">';
+  h += '<b>La IA sugiere, no decide.</b>';
+  h += '<p class="note" style="font-size:12px;margin:6px 0 0;">Copia la indicación, ábrela en el asistente que prefieras y trae la respuesta '+
+       '<b>con tus palabras</b>. Debes poder sustentar cada eslabón de la cadena.</p>';
+  h += '<textarea id="f_pq'+i+'" rows="7" readonly style="margin-top:8px;font-size:12px;background:#fff;">'+
+       esc(promptPorque(i, cz))+'</textarea>';
+  h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px;">';
+  h += '<button type="button" class="ejBtn" onclick="copiarPrompt(\'f_pq'+i+'\')">copiar indicación</button>';
+  h += '<span class="note" style="margin:0;font-size:12px;">luego abre:</span>';
+  enlaces.forEach(function(e){
+    h += '<a class="ejBtn" style="text-decoration:none;" target="_blank" rel="noopener" href="'+e[1]+'">'+e[0]+' ↗</a>';
+  });
+  return h + '</div></div>';
+}
+
+/* Vuelca la cadena al árbol: primera respuesta → subcausa, última → raíz */
+function pqLlevar(){
+  if(!PQ_ABIERTO) return;
+  var cat = catNombre(PQ_ABIERTO.ci);
+  var cz = (S.causas[cat]||[])[PQ_ABIERTO.idx];
+  if(!cz) return;
+
+  var resp = PQ.map(function(x){ return pqLimpia(x.a); }).filter(function(t){ return t; });
+  if(!resp.length){ toast('Responde al menos un porqué', true); return; }
+
+  function may(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+  cz.subs = subsDe(cz);
+
+  var textoSub = may(resp[0]);
+  var sb = null;
+  cz.subs.forEach(function(x){ if(x.txt === textoSub) sb = x; });
+  if(!sb){ sb = { txt:textoSub, subs:[] }; cz.subs.push(sb); }
+
+  var añadidas = 1;
+  if(resp.length > 1){
+    var raiz = may(resp[resp.length-1]);
+    sb.subs = sb.subs || [];
+    if(sb.subs.indexOf(raiz) === -1){ sb.subs.push(raiz); añadidas = 2; }
+  }
+
+  pqGuardar();
+  PQ_ABIERTO = null; PQ = [];
+  render();
+  toast(añadidas === 2
+    ? '✓ Subcausa y causa raíz añadidas al diagrama — revisa su redacción'
+    : '✓ Subcausa añadida al diagrama — sigue preguntando para llegar a la raíz');
+}
+
+function prioridadDe(cat, causa, sb, sb2){
+  var n = 0;
+  (S.priorizadas||[]).forEach(function(p, pi){
+    if(!p) return;
+    if(p.categoria === cat && p.causa === causa &&
+       (p.sub||'') === (sb||'') && (p.sub2||'') === (sb2||'')) n = pi + 1;
+  });
+  return n;
+}
+
+/* ¿Este nodo está en el camino hacia una priorizada, sin serlo él mismo?
+   Se marca con un tono suave: así se sigue la cadena desde la causa hasta la
+   raíz elegida. */
+function enRutaPrior(cat, causa, sb, sb2){
+  var ruta = [causa, sb, sb2].filter(function(x){ return x; });
+  var hay = false;
+  (S.priorizadas||[]).forEach(function(p){
+    if(!p || p.categoria !== cat) return;
+    var rp = [p.causa, p.sub, p.sub2].filter(function(x){ return x; });
+    if(rp.length <= ruta.length) return;
+    var coincide = true;
+    ruta.forEach(function(v, i){ if(rp[i] !== v) coincide = false; });
+    if(coincide) hay = true;
+  });
+  return hay;
+}
+
+/* Clase y distintivo que lleva un nodo del árbol según su prioridad */
+function marcaPrior(cat, causa, sb, sb2){
+  var n = prioridadDe(cat, causa, sb, sb2);
+  if(n) return { cls:' esPrior', tag:'<span class="priTag">P'+n+'</span>' };
+  if(enRutaPrior(cat, causa, sb, sb2)) return { cls:' enRuta', tag:'' };
+  return { cls:'', tag:'' };
+}
+
+/* Aviso que explica el resaltado. Si todavía no hay nada priorizado, dice
+   dónde se hace; si ya lo hay, recuerda que esas tres son las que pasan al
+   paso 9 como problemas específicos. */
+function leyendaPrior(){
+  var n = cuantasPriorizadas();
+  if(!n){
+    return '<p class="note" style="font-size:13px;margin:14px 0 0;">'+
+           'Cuando priorices en el <b>Pareto (paso 7)</b>, las tres causas elegidas '+
+           'quedarán resaltadas aquí mismo, con las etiquetas <b>P1</b>, <b>P2</b> y <b>P3</b>.</p>';
+  }
+  var etiquetas = (S.priorizadas||[]).map(function(p, pi){
+    if(!p) return '';
+    var t = p.sub2 || p.sub || p.causa || '';
+    return '<span class="priChip"><b>P'+(pi+1)+'</b> '+esc(t)+'</span>';
+  }).join('');
+  return '<div class="priLeyenda">'+
+         '<div class="varTit" style="color:#b4552f;">Priorizadas en el Pareto (paso 7)</div>'+
+         '<div class="priChips">'+etiquetas+'</div>'+
+         '<p class="note" style="font-size:12.5px;margin:8px 0 0;">'+
+         'Están resaltadas en el árbol de abajo, y la cadena que lleva hasta cada una queda en tono suave. '+
+         'Estas tres son las que en el <b>paso 9</b> se convierten en tus problemas específicos: '+
+         'si cambias su redacción aquí, vuelve al paso 7 para que el Pareto las reconozca.</p>'+
+         '</div>';
+}
+
+function cuantasPriorizadas(){
+  return (S.priorizadas||[]).filter(function(p){ return p; }).length;
+}
+
 function subKey(cat,causa,sub,sub2){ return cat+'|'+causa+'|'+(sub||'')+'|'+(sub2||''); }
 
 /* Una subcausa era solo texto; ahora es {txt, subs:[]} para admitir el tercer
@@ -3455,10 +3958,13 @@ function excelIshikawa(){
 }
 
 function excelPareto(){
-  var filas = [['#','Nivel priorizado: '+rotuloNivel(),'Origen','Frecuencia','% acum.','¿Priorizada?']];
+  /* Cada tramo en su propia columna: así se puede filtrar por categoría o por
+     causa en Excel, cosa que con todo concatenado no se podía. */
+  var filas = [['#','Nivel que se mide','Categoría','Causa','Subcausa','Causa raíz',
+                'Frecuencia','% acum.','¿Priorizada?']];
   paretoOrdenado().forEach(function(f,i){
-    filas.push([i+1, f.etiqueta, f.meta, f.freq,
-                (f.acum!=null? f.acum+'%' : ''), f.priorizada?'Sí':'']);
+    filas.push([i+1, nivelDe(f)[0], f.categoria||'', f.causa||'', f.sub||'', f.sub2||'',
+                f.freq, (f.acum!=null? f.acum+'%' : ''), f.priorizada?'Sí':'']);
   });
   descargarCSV(nombreArchivo('07_pareto'), filas);
 }
