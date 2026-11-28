@@ -1,0 +1,2 @@
+# Normaliza los finales de línea a LF para que los diffs muestren solo los cambios reales
+*.html text eol=lf
