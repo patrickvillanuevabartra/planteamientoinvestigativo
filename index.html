@@ -3348,6 +3348,34 @@ function pqHTML(cz){
 
 /* Indicación para llevar a una IA. No se envía nada: el alumno la copia, la
    pega donde prefiera y trae la respuesta con sus palabras. */
+/* Lo que el grupo ya trabajó en los pasos 1 a 5. La revisión de un porqué
+   sin esto es genérica: la IA no puede decir si la cadena se desvió del
+   problema que describieron ni si se salieron de su propia delimitación.
+   Solo se incluyen los campos que tienen contenido, para no mandar una
+   plantilla de líneas vacías que ensucia la indicación. */
+function contextoPrevio(){
+  var hay = function(x){ return x && String(x).trim(); };
+  var L = [];
+  var añade = function(rot, val){ if(hay(val)) L.push(rot + ': ' + String(val).trim()); };
+
+  añade('Problema identificado en la empresa (paso 1)', S.problemaIdentificado);
+  añade('Descripcion del problema (paso 1)',            S.problemaEmpresa);
+  añade('Consecuencia o sintoma observado (paso 1)',    S.consecuenciaSintoma);
+
+  var dl = [];
+  if(hay(S.empresa))   dl.push('empresa o unidad: ' + S.empresa);
+  if(hay(S.ubicacion)) dl.push('lugar: ' + S.ubicacion);
+  if(hay(S.pretest))   dl.push('periodo de pretest: ' + S.pretest);
+  if(hay(S.postest))   dl.push('periodo de postest: ' + S.postest);
+  if(dl.length) L.push('Delimitacion (paso 2): ' + dl.join('; '));
+
+  añade('Proposito de la investigacion (paso 3)', S.proposito);
+  añade('Linea de investigacion (paso 4)',        lineaTexto());
+  añade('Tema de investigacion (paso 5)',         S.tema);
+
+  return L.length ? L.join('\n') : '(el grupo todavia no completo los pasos 1 a 5)';
+}
+
 function promptPorque(i, cz){
   var cadena = PQ.slice(0, i+1).map(function(x,k){
     return (k+1)+'. '+x.q.trim()+' '+x.a.trim();
@@ -3355,8 +3383,10 @@ function promptPorque(i, cz){
   return 'Actua como asesor metodologico de Ingenieria Industrial.\n\n' +
     'ESTOY APLICANDO LOS 5 PORQUES SOBRE UNA CAUSA DE MI DIAGRAMA DE ISHIKAWA\n' +
     'Problema central: ' + (S.efectoCentral || '(sin definir)') + '\n' +
-    'Empresa: ' + (S.empresa || '(sin definir)') + '\n' +
-    'Causa analizada: ' + (cz && cz.txt ? cz.txt : '(sin definir)') + '\n\n' +
+    'Causa analizada: ' + (cz && cz.txt ? cz.txt : '(sin definir)') +
+      (cz && cz._cat ? '  (categoria: ' + cz._cat + ')' : '') + '\n\n' +
+    'MI PLANTEAMIENTO HASTA AQUI (lo trabaje yo en los pasos previos del curso)\n' +
+    contextoPrevio() + '\n\n' +
     'CADENA HASTA AHORA\n' + cadena + '\n\n' +
     'PARAMETROS QUE DEBE CUMPLIR (son los de la rubrica del curso)\n' +
     '- Ninguna respuesta puede empezar por "falta de", "ausencia de", "no existe", "no hay" ni "carece de": eso nombra la solucion, no la causa.\n' +
@@ -3366,13 +3396,16 @@ function promptPorque(i, cz){
     '- La ultima entrara como CAUSA RAIZ: debe ser accionable, es decir, nombrar algo concreto que se puede corregir.\n' +
     'Ejemplo de reformulacion correcta: "Falta de integracion de la informacion entre los sistemas" se reescribe como ' +
     '"Los sistemas de compras y de seguimiento operan sin interfaz compartida".\n\n' +
-    'REVISA EL PORQUE ' + (i+1) + ' Y DIME:\n' +
+    'REVISA EL PORQUE ' + (i+1) + ' CONTRA MI PROPIO PLANTEAMIENTO Y DIME:\n' +
     '1. Si mi respuesta explica una CAUSA o todavia describe un SINTOMA (lo que paso, no por que paso).\n' +
-    '2. Si senala a una persona en vez de a una falla del proceso o del sistema.\n' +
-    '3. Si es demasiado general para poder medirla o corregirla.\n' +
-    '4. Como la reescribirias, en una sola oracion, describiendo algo que ocurre (nunca "falta de" ni "no hay").\n' +
-    '5. Que documento o registro de la empresa deberia revisar para confirmarla.\n' +
-    '6. Si ya es la causa de fondo o cual seria la siguiente pregunta "por que".\n\n' +
+    '2. Si la cadena sigue explicando el problema que describi en el paso 1, o si se desvio a otro tema.\n' +
+    '3. Si me sali de mi delimitacion del paso 2 (otra empresa, otra area u otro periodo).\n' +
+    '4. Si senala a una persona en vez de a una falla del proceso o del sistema.\n' +
+    '5. Si es demasiado general para poder medirla o corregirla.\n' +
+    '6. Que documento o registro de la empresa deberia revisar para confirmarla.\n' +
+    '7. Si ya es la causa de fondo o cual seria la siguiente pregunta "por que".\n\n' +
+    'NO reescribas mi respuesta ni me des la causa raiz hecha: tengo que sustentarla yo. ' +
+    'Señalame que no encaja y por que, para corregirlo solo. ' +
     'Se breve y no inventes datos de mi empresa: si falta informacion, dime que me falta.';
 }
 
@@ -3381,7 +3414,9 @@ function pqPanelIA(i, cz){
                  ['ChatGPT','https://chatgpt.com'],
                  ['Gemini','https://gemini.google.com']];
   var h = '<div class="ejBox" id="ej_pqia'+i+'" style="display:none;">';
-  h += '<b>La IA sugiere, no decide.</b>';
+  h += '<b>La IA revisa, no redacta.</b>';
+  h += '<p class="note" style="font-size:12px;margin:6px 0 0;">La indicación ya lleva tu planteamiento de los pasos 1 al 5, '+
+       'así que la revisión será sobre <b>tu</b> caso y no genérica.</p>';
   h += '<p class="note" style="font-size:12px;margin:6px 0 0;">Copia la indicación, ábrela en el asistente que prefieras y trae la respuesta '+
        '<b>con tus palabras</b>. Debes poder sustentar cada eslabón de la cadena.</p>';
   h += '<textarea id="f_pq'+i+'" rows="7" readonly style="margin-top:8px;font-size:12px;background:#fff;">'+
