@@ -295,6 +295,23 @@
          color:#4a5a60;line-height:1.5;}
   .pqNivNota{font-size:11.5px;color:#8a948f;font-weight:400;text-transform:none;
              letter-spacing:0;margin-left:8px;}
+  /* Tarjeta de revisión con IA en el «¿por qué? ¿por qué?» */
+  .iaCard{border:1px solid #dfe4dd;border-left:3px solid var(--teal);border-radius:5px;
+          background:#fff;padding:12px 14px;margin-top:9px;font-size:13.5px;line-height:1.5;}
+  .iaCard.iaCargando{color:#6a746f;border-left-color:#c9d2cb;}
+  .iaCard.iaErr{border-left-color:#b4552f;}
+  .iaTit{font-weight:600;margin-bottom:7px;}
+  .iaD{margin-top:7px;}
+  .iaD span{color:#6a746f;}
+  .iaNota{margin-top:10px;padding-top:8px;border-top:1px solid #eef1ed;
+          font-size:12px;color:#8a948f;}
+  .pqEv{display:inline-block;border-radius:99px;padding:4px 11px;font-size:12.5px;}
+  .pqEvOk{background:#e7f2ec;color:#1d6f42;}
+  .pqEvWarn{background:#fbeee8;color:#9a3b2c;}
+  .pqCamino{margin-top:11px;padding:10px 12px;background:#f6f8f7;border-radius:5px;}
+  .pqCt{font-weight:600;font-size:13px;margin-bottom:4px;}
+  .pqCamino .ejBtn{margin-top:7px;}
+
   .pqAviso{background:#fbf1ee;border:1px solid #e0c3bb;border-left:3px solid #b4552f;
            border-radius:0 4px 4px 0;padding:7px 10px;margin-top:6px;
            font-size:12.5px;color:#8a3b2c;line-height:1.5;}
@@ -3327,9 +3344,9 @@ function pqHTML(cz){
          'placeholder="Porque …">'+esc(x.a)+'</textarea>'+
          '<div id="pqAv'+i+'">'+pqAlerta(x.a)+'</div>'+
          '<div style="margin-top:6px;">'+
-         '<button type="button" class="ejBtn" onclick="toggleEj(\'pqia'+i+'\')">✦ revisar este porqué con IA</button>'+
+         '<button type="button" class="ejBtn" onclick="pqIaRevisar('+i+')">✦ revisar este porqué con IA</button>'+
          '<span class="note" style="font-size:12px;margin-left:8px;">te dirá si es una causa o todavía un síntoma</span>'+
-         '</div>'+ pqPanelIA(i, cz) +
+         '</div><div id="pqia_r'+i+'">'+(PQ[i].ia ? pqIaTarjeta(PQ[i].ia, i) : '')+'</div>'+ pqPanelIA(i, cz) +
          '</div></div>';
     if(i < n-1) h += '<div class="pqFlecha"><span>↓</span> la respuesta '+(i+1)+' es la pregunta '+(i+2)+'</div>';
   });
@@ -3407,6 +3424,91 @@ function promptPorque(i, cz){
     'NO reescribas mi respuesta ni me des la causa raiz hecha: tengo que sustentarla yo. ' +
     'Señalame que no encaja y por que, para corregirlo solo. ' +
     'Se breve y no inventes datos de mi empresa: si falta informacion, dime que me falta.';
+}
+
+/* Qué significa cada veredicto. Mismos cuatro tipos que en Acciones
+   Correctivas, para que un alumno que use los dos aplicativos lea lo mismo. */
+var PQ_TIPO = {
+  causa:         ['✓','Explica una causa','pqEvOk'],
+  sintoma:       ['⚠','Todavía es un síntoma: describe lo que pasó, no por qué pasó','pqEvWarn'],
+  culpa_persona: ['⚠','Señala a una persona: busca qué falló en el proceso o el sistema','pqEvWarn'],
+  vaga:          ['⚠','Es muy general: conviene precisarla','pqEvWarn']
+};
+
+/* Pide la revisión al proxy, que la resuelve con Gemini. Si algo falla no se
+   deja al alumno sin salida: se le muestra la indicación para copiarla y
+   llevarla al asistente que prefiera, que es como funcionaba hasta ahora. */
+function pqIaRevisar(i){
+  var caja = document.getElementById('pqia_r'+i);
+  if(!caja) return;
+  var cz = pqCausaAbierta();
+  pqSet(i,'a', document.getElementById('pq_a'+i) ? document.getElementById('pq_a'+i).value : PQ[i].a);
+
+  if(!PQ[i].a.trim()){ toast('Escribe primero la respuesta del porqué '+(i+1), true); return; }
+
+  caja.innerHTML = '<div class="iaCard iaCargando">Revisando el porqué '+(i+1)+'…'+
+    '<div class="note" style="margin:4px 0 0;font-size:12px;">Suele tardar entre 10 y 40 segundos. '+
+    'Puedes seguir escribiendo mientras tanto.</div></div>';
+
+  postCall({
+    action: 'ia_porque',
+    planteamiento: contextoPrevio(),
+    causa:     (cz && cz.txt) || '',
+    categoria: (cz && cz._cat) || '',
+    efecto:    S.efectoCentral || '',
+    porques:   PQ.map(function(x){ return { q:x.q, a:x.a }; }),
+    indice:    i
+  }, function(res){
+    if(res && res.ok && res.r){ PQ[i].ia = res.r; caja.innerHTML = pqIaTarjeta(res.r, i); }
+    else pqIaRespaldo(caja, i, res && res.error);
+  }, function(){ pqIaRespaldo(caja, i, 'No se pudo contactar al servidor'); });
+}
+
+function pqIaRespaldo(caja, i, motivo){
+  caja.innerHTML = '<div class="iaCard iaErr"><b>No se pudo revisar aquí mismo.</b>'+
+    (motivo ? ' <span class="note" style="font-size:12px;">('+esc(String(motivo))+')</span>' : '')+
+    '<div class="note" style="margin:6px 0 0;font-size:12.5px;">Usa el botón '+
+    '<b>«✦ ayuda con IA»</b> de abajo: copia la indicación y pégala en Claude, ChatGPT o Gemini. '+
+    'Lleva el mismo contexto.</div></div>';
+  var pan = document.getElementById('ej_pqia'+i);
+  if(pan) pan.style.display = 'block';
+}
+
+/* La tarjeta comenta, no redacta. El único botón que escribe algo escribe una
+   PREGUNTA, nunca la respuesta del alumno: la causa raíz tiene que sustentarla
+   él, y para eso se le muestra la propuesta como texto y no como botón. */
+function pqIaTarjeta(r, i){
+  var t = PQ_TIPO[r.tipo] || ['·','Revisión','pqEvWarn'];
+  var h = '<div class="iaCard">';
+  h += '<div class="iaTit">Revisión del porqué '+(i+1)+'</div>';
+  h += '<div class="pqEv '+t[2]+'">'+t[0]+' <b>'+esc(t[1])+'</b></div>';
+  if(r.evaluacion) h += '<div class="iaD">'+esc(r.evaluacion)+'</div>';
+  if(r.mejora)     h += '<div class="iaD"><span>Cómo podrías escribirla:</span> '+esc(r.mejora)+'</div>';
+  if(r.evidencia)  h += '<div class="iaD"><span>Para confirmarlo, revisa:</span> '+esc(r.evidencia)+'</div>';
+  if(r.esRaiz && r.causaRaiz){
+    h += '<div class="pqCamino"><div class="pqCt">Parece que ya llegaste a la causa de fondo</div>'+
+         '<div class="iaD">'+esc(r.causaRaiz)+'</div>'+
+         '<div class="note" style="font-size:12px;margin:4px 0 0;">Si estás de acuerdo, redáctala con '+
+         'tus palabras en la respuesta y pulsa «★ llevar al diagrama».</div></div>';
+  } else if(r.siguiente){
+    h += '<div class="pqCamino"><div class="pqCt">Todavía no es la causa de fondo</div>'+
+         '<div class="iaD">Esta sería la pregunta del porqué '+(i+2)+'. Al pulsar se escribe sola '+
+         'y tú solo respondes.</div>'+
+         '<button type="button" class="ejBtn" onclick="pqUsarSiguiente('+i+')">➜ Usar como porqué '+
+         (i+2)+': «'+esc(r.siguiente)+'»</button></div>';
+  }
+  h += '<div class="iaNota">Es una opinión para ayudarte. <b>Tú decides</b> si la tomas en cuenta.</div>';
+  return h + '</div>';
+}
+
+function pqUsarSiguiente(i){
+  var r = PQ[i] && PQ[i].ia; if(!r || !r.siguiente) return;
+  if(PQ[i+1]){ PQ[i+1].q = r.siguiente; PQ[i+1].auto = false; }
+  else { if(PQ.length >= PQ_MAX){ toast('Llegaste a '+PQ_MAX+' porqués', true); return; }
+         PQ.push({ q:r.siguiente, a:'', auto:false }); }
+  render();
+  var t = document.getElementById('pq_a'+(i+1));
+  if(t){ t.scrollIntoView({block:'center', behavior:'smooth'}); t.focus(); }
 }
 
 function pqPanelIA(i, cz){
