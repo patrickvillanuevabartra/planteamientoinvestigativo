@@ -1701,7 +1701,9 @@ function render(){
           '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
           '<span class="note" style="margin:0;">Debe ser un paraguas conceptual: amplio, no una herramienta concreta.</span>'+
           (IA_ACTIVA?'<button type="button" class="ejBtn" id="btnIALinea" onclick="sugerirLineaIA()">✦ sugerir con IA</button>':'')+
-          '<button type="button" class="ejBtn" onclick="toggleEj(\'ia\')">✦ ayuda con IA</button></div>'+
+          '<button type="button" class="ejBtn" onclick="lineaIaPedir()">✦ ayuda con IA</button></div>'+
+          lineaNotaIA()+
+          '<div id="lineaIaRes">'+(LINEA_IA ? lineaIaTarjeta(LINEA_IA) : '')+'</div>'+
           panelAyudaIA()+
           '<textarea rows="3" id="f_lcustom" oninput="S.lineaCustomTexto=this.value" '+
           'placeholder="Ej. Gestión por procesos y mejora continua" style="margin-top:6px;">'+esc(S.lineaCustomTexto)+'</textarea>'+
@@ -2569,6 +2571,72 @@ function promptLineaIA(){
     '   Maximo 15 palabras.\n' +
     '3. Explicame en dos o tres lineas por que esa es la linea correcta, para que\n' +
     '   yo pueda justificarla ante mi docente.';
+}
+
+/* ── Ayuda con IA para la línea (paso 4), resuelta en la página con Gemini ──
+   Igual que en el «¿por qué?» del paso 6: si el proxy no responde, se abre la
+   indicación para copiarla y llevarla al asistente que el alumno prefiera. */
+var LINEA_IA = null;
+
+function lineaNotaIA(){
+  var falta = !S.problemaEmpresa || !S.empresa || !S.proposito;
+  if(!falta)
+    return '<div class="pqNotaIA">La IA lee tu problema (paso 1), tu empresa (paso 2) y tu propósito (paso 3), '+
+           'y te dice si encaja en una de las líneas oficiales de la Escuela o te propone una línea paraguas.</div>';
+  return '<div class="pqNotaIA pqNotaAviso">⚠ Todavía faltan datos de los <b>pasos 1 al 3</b> (problema, empresa o '+
+         'propósito). La IA puede orientarte igual, pero la sugerencia será más general.</div>';
+}
+
+function lineaIaPedir(){
+  var caja = document.getElementById('lineaIaRes'); if(!caja) return;
+  caja.innerHTML = '<div class="iaCard iaCargando">Buscando la línea que mejor encaja con tu problema…'+
+    '<div class="note" style="margin:4px 0 0;font-size:13px;">Suele tardar entre 10 y 40 segundos.</div></div>';
+  postCall({ action:'ia', tipo:'linea_sugerir', contexto: promptLineaIA() }, function(res){
+    var r = res && res.ok && (res.r || (res.texto ? { oficial:0, linea:res.texto, porque:'' } : null));
+    if(r){ LINEA_IA = r; caja.innerHTML = lineaIaTarjeta(r); }
+    else lineaIaRespaldo(caja, res && res.error);
+  }, function(){ lineaIaRespaldo(caja, 'No se pudo contactar al servidor'); });
+}
+
+function lineaIaRespaldo(caja, motivo){
+  caja.innerHTML = '<div class="iaCard iaErr"><b>No se pudo consultar aquí mismo.</b>'+
+    (motivo ? ' <span class="note" style="font-size:12px;">('+esc(String(motivo))+')</span>' : '')+
+    '<div class="note" style="margin:6px 0 0;font-size:13px;">Puedes hacerlo por tu cuenta: <b>justo debajo</b> '+
+    'tienes la indicación ya preparada. Pulsa «copiar indicación», ábrela en Claude, ChatGPT o Gemini y trae '+
+    'la respuesta adaptándola con tus palabras.</div></div>';
+  var pan = document.getElementById('ej_ia'); if(pan) pan.style.display = 'block';
+}
+
+function lineaIaTarjeta(r){
+  var n = parseInt(r.oficial, 10) || 0;
+  var h = '<div class="iaCard"><div class="iaTit">Orientación de la IA</div>';
+  if(n >= 1 && n <= LINEAS.length){
+    h += '<div class="pqEv pqEvOk">✓ <b>Tu problema encaja en una línea oficial</b></div>'+
+         '<div class="iaD"><b>'+n+'. '+esc(limpiarLinea(LINEAS[n-1]))+'</b></div>';
+    if(r.porque) h += '<div class="iaD"><span>Por qué:</span> '+esc(r.porque)+'</div>';
+    h += '<div class="pqCamino"><div class="iaD">Si estás de acuerdo, elígela: es mejor una línea oficial '+
+         'que una propia.</div><button type="button" class="ejBtn" onclick="lineaIaUsarOficial('+n+')">'+
+         '➜ Elegir la línea '+n+'</button></div>';
+  } else if(r.linea){
+    h += '<div class="pqEv pqEvWarn">No encaja en ninguna línea oficial</div>'+
+         '<div class="iaD"><span>Línea paraguas propuesta:</span> <b>'+esc(r.linea)+'</b></div>';
+    if(r.porque) h += '<div class="iaD"><span>Por qué:</span> '+esc(r.porque)+'</div>';
+    h += '<div class="pqCamino"><div class="iaD">Puedes usarla como punto de partida y luego ajustarla '+
+         'con tus palabras en el cuadro de abajo.</div><button type="button" class="ejBtn" '+
+         'onclick="lineaIaUsarPropia()">➜ Usarla como punto de partida</button></div>';
+  } else {
+    h += '<div class="iaD">La IA no devolvió una sugerencia clara. Intenta de nuevo.</div>';
+  }
+  h += '<div class="iaNota">Es una orientación. <b>Tú decides</b> y debes poder sustentar por qué esa es tu línea.</div>';
+  return h + '</div>';
+}
+
+function lineaIaUsarOficial(n){ LINEA_IA = null; selLinea(n-1); toast('Elegiste la línea '+n); }
+function lineaIaUsarPropia(){
+  if(!LINEA_IA || !LINEA_IA.linea) return;
+  S.lineaCustomTexto = LINEA_IA.linea; render();
+  var t = document.getElementById('f_lcustom'); if(t){ t.focus(); t.scrollIntoView({block:'center',behavior:'smooth'}); }
+  toast('Ahora ajústala con tus palabras');
 }
 
 function panelAyudaIA(){
