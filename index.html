@@ -566,8 +566,8 @@
   <h1>Del problema empresarial al planteamiento</h1>
   <p class="sub">Describe el problema de la empresa, delimítalo y fija tu propósito; encuádralo en una
   línea de investigación oficial y en un tema específico. Halla sus causas mediante Ishikawa y Pareto,
-  y busca en la literatura científica qué se ha probado contra sus causas raíz, para elegir con
-  respaldo tus herramientas. Finalmente, formula el problema, los objetivos y las hipótesis, y cierra con la
+  y busca en la literatura científica qué se ha probado contra sus causas raíz, para confirmar o
+  encontrar la mejor herramienta. Finalmente, formula el problema, los objetivos y las hipótesis, y cierra con la
   matriz de consistencia.</p>
 
   <div class="userBar" id="userBar" style="display:none;">
@@ -2181,7 +2181,7 @@ function render(){
     if(!pe) pe='<p class="note">No hay '+rotuloNivel(true)+' priorizadas. Vuelve al Pareto (paso 7) y prioriza 3.</p>';
     var notaBib = '<div class="varBox" style="margin-top:14px;">'+
       '<div class="varTit">Cada herramienta sale de tu análisis bibliométrico</div>'+
-      '<p class="note" style="margin:0;font-size:13px;">Elige cada una con lo que mostraron los mapas del <b>paso 8</b> para su causa raíz. Si la que tenías en mente no apareció con respaldo, este es el momento de cambiarla, o de mantenerla y declararlo como limitación del estudio.</p>'+
+      '<p class="note" style="margin:0;font-size:13px;">Elige cada una con lo que mostró el <b>paso 8</b> para su causa raíz: la que quedó confirmada, o la mejor que encontraste. Si la que tenías en mente no apareció con respaldo, este es el momento de cambiarla, o de mantenerla y declararlo como limitación del estudio.</p>'+
       '</div>';
     h='<div class="card">'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
@@ -2202,14 +2202,15 @@ function render(){
       '<h2 style="margin:0;">08 · Análisis bibliométrico</h2>'+
       '<button type="button" class="ejBtn" onclick="excelBibliometrico()">↓ descargar Excel</button></div>'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<p class="note" style="margin:0;font-size:14.5px;">Antes de formular el problema, averigua qué se ha investigado sobre las <b>causas raíz</b> que priorizaste en el Pareto. Lo que encuentres aquí es el insumo del <b>problema general (paso 9)</b> y es lo que te dirá <b>qué herramienta usar</b> en cada problema específico (paso 10).</p>'+
+      '<p class="note" style="margin:0;font-size:14.5px;">Antes de formular el problema, averigua qué se ha investigado sobre las <b>causas raíz</b> que priorizaste en el Pareto. Sirve para <b>confirmar o encontrar la mejor herramienta</b> contra cada causa raíz (paso 10), y es el insumo del <b>problema general (paso 9)</b>.</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'bib\')">ver ejemplo</button></div>'+
 
       '<div class="bibRegla">'+
       '<div class="bibReglaTit">Aquí sí se apunta a la causa raíz</div>'+
-      '<p>En el resto del planteamiento trabajas con el efecto y con las causas principales. <b>La búsqueda bibliográfica es la excepción</b>: se hace sobre la causa raíz, porque lo que necesitas saber es qué se ha probado para eliminarla.</p>'+
+      '<p>En el resto del planteamiento trabajas con el efecto y con las causas principales. <b>La búsqueda bibliográfica es la excepción</b>: se hace sobre la causa raíz, porque lo que necesitas saber es qué herramienta la elimina, ya sea para <b>confirmar</b> la que tienes en mente o para <b>encontrar</b> una mejor.</p>'+
       '<ol>'+
-      '<li><b>Busca la causa, no la herramienta.</b> La fórmula describe el fenómeno que provoca el problema y el proceso donde ocurre. <b>No pongas el nombre de la herramienta</b> que crees que vas a usar: si la pones, solo encontrarás artículos que hablan de ella y nunca sabrás si había algo mejor. La herramienta es lo que la búsqueda tiene que <b>mostrarte</b>.</li>'+
+      '<li><b>Primero explora: busca la causa, sin la herramienta.</b> La fórmula describe el fenómeno que provoca el problema y el proceso donde ocurre. Así ves <b>todas</b> las soluciones que la literatura ha probado contra esa causa, y no solo la que ya conocías.</li>'+
+      '<li><b>Después confirma: causa raíz + herramienta.</b> Si tu herramienta candidata aparece en los mapas, haz una segunda búsqueda que una la causa raíz con la herramienta, para reunir evidencia de que funciona. Si no aparece, también es un hallazgo: cámbiala por la que tiene respaldo, o mantenla y decláralo como limitación. <i>Si buscas la herramienta desde el principio, solo encontrarás artículos que la mencionan, y nunca sabrás si había algo mejor.</i></li>'+
       '<li><b>Traduce la causa raíz a términos técnicos en inglés.</b> Las bases científicas no conocen la forma en que tu empresa describe el problema. «Las trampas de vapor operan hasta fallar» se busca como <code>"steam trap" AND (failure OR "condensate accumulation")</code>.</li>'+
       '<li><b>Haz una búsqueda por cada causa raíz priorizada</b> (P1, P2 y P3). Si juntas fenómenos distintos en una sola fórmula, el mapa de VOSviewer mezcla temas que no tienen relación y no te dice nada.</li>'+
       '</ol></div>'+
@@ -2226,7 +2227,7 @@ function render(){
 
       '<b>B · Fórmula de búsqueda</b><br>'+
       '<code style="font-size:11.5px;display:block;background:#fff;border:1px solid var(--line);border-radius:3px;padding:7px 9px;margin:4px 0 6px;white-space:pre-wrap;">TITLE-ABS-KEY ( ( "process variability" OR "non-standardized process*" OR "undocumented process*" )\nAND ( "lead time" OR "cycle time" OR "service delivery" )\nAND ( "engineering services" OR "service operations" OR "professional services" ) )\nAND PUBYEAR &gt; 2018\nAND ( LIMIT-TO ( DOCTYPE , "ar" ) OR LIMIT-TO ( DOCTYPE , "re" ) )</code>'+
-      'Primer paréntesis: <b>la causa raíz</b>. Segundo: lo que esa causa produce. Tercero: el contexto. <b>Ningún paréntesis nombra BPMN</b>, aunque el grupo ya lo tenía en mente.<br>'+
+      'Primer paréntesis: <b>la causa raíz</b>. Segundo: lo que esa causa produce. Tercero: el contexto. <b>Ningún paréntesis nombra BPMN</b>, aunque el grupo ya lo tenía en mente: primero se explora.<br>'+
       'Comillas para frases exactas · <b>OR</b> entre sinónimos del mismo concepto · <b>AND</b> entre conceptos distintos.<br><br>'+
 
       '<b>C · Levantamiento de datos</b><br>'+
@@ -2238,7 +2239,10 @@ function render(){
 
       '<b>E · Hallazgos, conclusiones y recomendaciones</b><br>'+
       '<b>Hallazgos.</b> En el mapa, <i>process variability</i> se conecta sobre todo con <i>process modeling</i>, <i>BPMN</i> y <i>process standardization</i>: la literatura ataca esta causa modelando y estandarizando el proceso. También aparece <i>lean service</i>, que el grupo no había considerado.<br>'+
-      '<b>Conclusiones.</b> El modelado BPMN tiene respaldo para esta causa raíz, y ahora el grupo puede decir <b>por qué</b> lo elige: no porque lo conocía, sino porque es lo que la literatura usa contra la variabilidad de procesos no documentados. <i>Lean service</i> queda como alternativa razonable.<br>'+
+      '<b>Búsqueda de confirmación.</b> Como BPMN apareció, el grupo une la causa raíz con la herramienta:<br>'+
+      '<code style="font-size:11.5px;display:block;background:#fff;border:1px solid var(--line);border-radius:3px;padding:7px 9px;margin:4px 0 6px;white-space:pre-wrap;">TITLE-ABS-KEY ( ( "process variability" OR "non-standardized process*" )\nAND ( "BPMN" OR "business process model*" )\nAND ( "lead time" OR "cycle time" ) )</code>'+
+      'Salen 23 estudios; varios reportan reducción del tiempo de ciclo tras modelar y estandarizar el proceso. Esa es la evidencia que irá al marco teórico.<br>'+
+      '<b>Conclusiones.</b> El modelado BPMN queda <b>confirmado</b> para esta causa raíz, y el grupo puede decir <b>por qué</b> lo elige: no solo porque lo conocía, sino porque es lo que la literatura usa contra la variabilidad de procesos no documentados y hay estudios que miden su efecto. <i>Lean service</i> queda como alternativa razonable.<br>'+
       '<b>Recomendaciones.</b> En el paso 9, usar los términos de la literatura —<i>lead time</i> antes que <i>tiempo de espera</i>— al redactar el problema general. En el paso 10, proponer BPMN para el problema específico que sale de esta rama. Guardar el CSV: alimenta después el estado del arte.</div>'+
 
       visorDefinido(true)+
@@ -2246,12 +2250,12 @@ function render(){
       '<div class="blockLbl" style="margin-top:20px;">◆ A · Cuestionamiento</div>'+
       '<label>Pregunta de investigación preliminar</label>'+
       editorRico('bibPregunta', S.bibPregunta, 'Una por cada causa raíz. P1: ¿Qué se ha investigado sobre [causa raíz] en [proceso o sector], y qué soluciones se han propuesto?')+
-      '<p class="note" style="font-size:13px;margin:4px 0 0;">No es todavía el problema general: es la pregunta con la que vas a buscar literatura. Escribe <b>una por cada causa raíz priorizada</b> (P1, P2, P3) y <b>no nombres ninguna herramienta</b>.</p>'+
+      '<p class="note" style="font-size:13px;margin:4px 0 0;">No es todavía el problema general: es la pregunta con la que vas a buscar literatura. Escribe <b>una por cada causa raíz priorizada</b> (P1, P2, P3). Pregunta qué soluciones existen, no si funciona la tuya: eso lo verás en la búsqueda de confirmación.</p>'+
 
       '<div class="blockLbl" style="margin-top:18px;">◆ B · Búsqueda eficiente</div>'+
       '<label>Fórmula de búsqueda</label>'+
-      editorRico('bibFormula', S.bibFormula, 'P1: ( "causa raíz" OR "sinónimo" ) AND ( "lo que produce" ) AND ( "proceso o sector" )')+
-      '<p class="note" style="font-size:12px;margin:4px 0 0;">Usa comillas para frases exactas, <b>OR</b> entre sinónimos y <b>AND</b> entre conceptos distintos. Una fórmula bien armada es lo que separa 40 resultados útiles de 4000 inservibles. Recuerda: <b>una fórmula por cada causa raíz</b>, en inglés técnico y <b>sin el nombre de la herramienta</b>.</p>'+
+      editorRico('bibFormula', S.bibFormula, 'P1 exploración: ( "causa raíz" OR "sinónimo" ) AND ( "lo que produce" ) AND ( "proceso o sector" ) · P1 confirmación: ( "causa raíz" ) AND ( "herramienta" )')+
+      '<p class="note" style="font-size:12px;margin:4px 0 0;">Usa comillas para frases exactas, <b>OR</b> entre sinónimos y <b>AND</b> entre conceptos distintos. Una fórmula bien armada es lo que separa 40 resultados útiles de 4000 inservibles. Recuerda: <b>una fórmula por cada causa raíz</b>, en inglés técnico. Primero la de exploración, <b>sin la herramienta</b>; después, si quieres confirmar tu candidata, la de confirmación con la herramienta.</p>'+
 
       '<div class="blockLbl" style="margin-top:18px;">◆ C · Levantamiento de datos</div>'+
       '<div class="row2"><div><label>Base de datos científica</label>'+
