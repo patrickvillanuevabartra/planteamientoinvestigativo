@@ -295,6 +295,30 @@
          color:#4a5a60;line-height:1.5;}
   .pqNivNota{font-size:11.5px;color:#8a948f;font-weight:400;text-transform:none;
              letter-spacing:0;margin-left:8px;}
+  /* Paso 10 · la rama de cada problema específico */
+  .peCadena{border:1px solid #e3e7e1;border-radius:6px;background:#fbfcfb;padding:8px 12px;margin:0 0 10px;}
+  .peNivel{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:5px 0;font-size:14px;line-height:1.45;}
+  .peNivel + .peNivel{border-top:1px dashed #e3e7e1;}
+  .peEt{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;min-width:190px;}
+  .peNivRaiz .peEt{color:#2f6d6a;} .peNivCausa .peEt{color:#b4552f;} .peNivMedio .peEt{color:#8a948f;}
+  .peNivMedio .peTxt{color:#6a746f;font-size:13px;}
+  .peTxt{flex:1 1 280px;}
+  .peUso{flex-basis:100%;font-size:12.5px;color:#6a746f;padding-left:200px;}
+  @media(max-width:700px){ .peEt{min-width:0;flex-basis:100%;} .peUso{padding-left:0;} }
+  .peAviso{background:#fbf6ea;border-left:3px solid #8d7526;border-radius:4px;padding:8px 11px;
+           font-size:13px;line-height:1.5;margin:0 0 10px;color:#5d4c14;}
+  .peAvisoFuerte{background:#fbf1ee;border-left-color:#b4552f;color:#7a2f22;margin:8px 0 0;}
+
+  /* Paso 8 · regla de búsqueda sobre la causa raíz */
+  .bibRegla{margin:14px 0 4px;background:#fdf8ef;border:1px solid #ead9b6;border-left:4px solid #8d7526;
+            border-radius:6px;padding:14px 18px;font-size:14px;line-height:1.55;}
+  .bibReglaTit{font-weight:700;color:#6f5b16;font-size:15px;margin-bottom:6px;}
+  .bibRegla p{margin:0 0 8px;}
+  .bibRegla ol{margin:0;padding-left:20px;}
+  .bibRegla li{margin-bottom:7px;}
+  .bibRegla code{background:#fff;border:1px solid #ead9b6;border-radius:3px;padding:1px 5px;font-size:12.5px;}
+  .visorRama{color:#8a948f;font-size:12px;}
+
   /* Nota bajo el botón de revisión con IA */
   .pqNotaIA{font-size:13px;color:#6a746f;margin-top:5px;line-height:1.45;}
   .pqNotaIA.pqNotaAviso{color:#9a3b2c;background:#fbf1ee;border-radius:4px;padding:6px 9px;}
@@ -542,8 +566,8 @@
   <h1>Del problema empresarial al planteamiento</h1>
   <p class="sub">Describe el problema de la empresa, delimítalo y fija tu propósito; encuádralo en una
   línea de investigación oficial y en un tema específico. Halla sus causas mediante Ishikawa y Pareto,
-  y apóyate en un análisis bibliométrico para respaldar el uso de herramientas y confirmar la relación
-  entre las variables. Finalmente, formula el problema, los objetivos y las hipótesis, y cierra con la
+  y busca en la literatura científica qué se ha probado contra sus causas raíz, para elegir con
+  respaldo tus herramientas. Finalmente, formula el problema, los objetivos y las hipótesis, y cierra con la
   matriz de consistencia.</p>
 
   <div class="userBar" id="userBar" style="display:none;">
@@ -689,7 +713,7 @@ var LINEAS = [
   "Sistemas de información y tecnologías de información"
 ];
 var CATEGORIAS = ["Mano de obra","Maquinaria","Método","Material","Medición","Medio ambiente"];
-var PASOS_NOMBRES = ["Problema","Delimitación","Propósito","Línea","Tema","Ishikawa","Pareto","General","Específicos","Bibliométrico","Objetivos y variables","Indicadores e hipótesis","Matriz","Referencias"];
+var PASOS_NOMBRES = ["Problema","Delimitación","Propósito","Línea","Tema","Ishikawa","Pareto","Bibliométrico","General","Específicos","Objetivos y variables","Indicadores e hipótesis","Matriz","Referencias"];
 
 // Datos institucionales fijos (no editables por el usuario)
 var CURSO_FIJO = "Taller de Investigación en Ingeniería I";
@@ -1014,14 +1038,77 @@ function armarProblemaEspecifico(i){
               (String(e.vd||'').trim() ? ((pr && pr.verbo) || 'mejora') : 'reduce/elimina');
   var herr = String(e.herramienta||'').trim();
   if(!herr) return '';
-  /* La referencia es el nivel que el grupo priorizó en el Pareto, no la causa
-     de primer nivel: si priorizaron una causa raíz, el problema específico
-     tiene que derivarse de esa, no de la rama entera. */
-  var priorizado = e.sub2 || e.sub || e.causa || 'la causa priorizada';
+  /* Lo que el problema promete reducir es la CAUSA PRINCIPAL de la rama, no la
+     causa raíz priorizada. Una causa raíz bien redactada nombra justo lo que la
+     herramienta cambia («el mantenimiento se hace solo cuando falla»), y medirla
+     vuelve el problema circular: implantar mantenimiento preventivo reduce el
+     correctivo por definición. La causa principal («paradas imprevistas de la
+     engomadora») sí es un fenómeno que se mide antes y después. La causa raíz
+     decide la herramienta; eso ya está en la línea «mediante». */
   var efecto = String(e.vd||'').trim() ||
-               ('[qué mejora — deriva de: «' + priorizado + '»]');
+               ('[la causa principal escrita como algo que se mide — deriva de: «' +
+                (e.causa || 'la causa principal') + '»]');
   return ('¿De qué manera la aplicación de ' + herr).replace(/\bde el\b/,'del') +
          ' ' + verbo + ' ' + efecto + ' ' + contextoEmpresa().replace(/\.$/,'') + '?';
+}
+
+/* La rama de un problema específico, con el papel de cada nivel */
+function peCadena(e){
+  var prior = e.sub2 || e.sub || '';
+  var h = '<div class="peCadena">';
+  if(prior && prior !== e.causa){
+    h += '<div class="peNivel peNivRaiz"><span class="peEt">'+(e.sub2 ? 'Causa raíz que priorizaste' : 'Subcausa que priorizaste')+'</span>'+
+         '<span class="peTxt">'+esc(prior)+'</span>'+
+         '<span class="peUso">→ tu herramienta tiene que atacar esto</span></div>';
+    if(e.sub2 && e.sub)
+      h += '<div class="peNivel peNivMedio"><span class="peEt">a través de</span><span class="peTxt">'+esc(e.sub)+'</span></div>';
+    h += '<div class="peNivel peNivCausa"><span class="peEt">Causa principal de esa rama</span>'+
+         '<span class="peTxt">'+esc(e.causa)+'</span>'+
+         '<span class="peUso">→ esto es lo que tu problema promete reducir: tu VD</span></div>';
+  } else {
+    h += '<div class="peNivel peNivCausa"><span class="peEt">Causa principal que priorizaste</span>'+
+         '<span class="peTxt">'+esc(e.causa)+'</span>'+
+         '<span class="peUso">→ tu herramienta la ataca y es lo que mides</span></div>';
+  }
+  return h + '</div>';
+}
+
+/* Dos causas priorizadas de la misma rama darían dos problemas con la misma VD */
+function peAvisoMisma(i){
+  var e = S.especificos[i]; if(!e) return '';
+  var otros = [];
+  S.especificos.forEach(function(o, k){
+    if(k !== i && o.categoria === e.categoria && o.causa === e.causa) otros.push('PE'+(k+1));
+  });
+  if(!otros.length) return '';
+  return '<div class="peAviso">⚠ <b>'+otros.join(' y ')+'</b> sale de la misma causa principal. '+
+         'Los dos tendrían la misma variable dependiente. Conviene <b>fusionarlos</b> en un solo problema '+
+         'específico con las dos herramientas, o precisar qué aspecto medible de la causa reduce cada uno.</div>';
+}
+
+/* Aviso de circularidad: el problema mide la causa raíz en vez de la causa
+   principal. Se comparan palabras clave del problema —sin las de la
+   herramienta ni las del contexto— con las de cada nivel de la rama. */
+function peAvisoCirculo(i){
+  var e = S.especificos[i]; if(!e) return '';
+  var raiz = e.sub2 || e.sub || '';
+  if(!raiz || raiz === e.causa || !String(e.problema||'').trim()) return '';
+  var fuera = clavesDe((e.herramienta||'')+' '+(S.empresa||'')+' '+(S.ubicacion||'')+' '+contextoEmpresa());
+  var kr = clavesDe(raiz), kc = clavesDe(e.causa);
+  var nr = 0, nc = 0;
+  clavesDe(e.problema).forEach(function(w){
+    if(fuera.indexOf(w) !== -1) return;
+    if(kc.indexOf(w) !== -1) nc++;
+    else if(kr.indexOf(w) !== -1) nr++;
+  });
+  if(nr < 2 || nr <= nc) return '';
+  return '<div class="peAviso peAvisoFuerte">⚠ <b>Tu problema parece medir la causa raíz, no la causa principal.</b> '+
+         'Si tu herramienta es justamente lo que corrige «'+esc(raiz)+'», el problema se responde solo y no hay nada que demostrar. '+
+         'Lo que debe reducir es la causa principal: <b>«'+esc(e.causa)+'»</b>, escrita como algo que se mide antes y después.</div>';
+}
+function peRefrescarCirculo(i){
+  var d = document.getElementById('peCirc'+i);
+  if(d) d.innerHTML = peAvisoCirculo(i);
 }
 
 function proponerPE(i){
@@ -1648,7 +1735,7 @@ function render(){
         ? '<div class="sugBox" style="margin-bottom:10px;"><b>Tu problema (paso 1):</b> '+esc(S.problemaIdentificado)+
           '<div style="margin-top:6px;font-size:12px;color:#6a746f;">El propósito es <b>la contracara exacta</b> de este problema: si el problema es que un tiempo se excede, el propósito es reducir ese mismo tiempo. Si hablan de cosas distintas, uno de los dos está mal.</div></div>'
         : '<p class="hintWarn">Escribe primero el problema en el paso 1: el propósito se deriva de él.</p>')+
-      '<p class="note" style="font-size:12px;margin:8px 0 0;">Verbo en infinitivo (<b>Reducir</b>) e indicador que se quiere mover (<b>el tiempo de atención de entrega</b>). Ese mismo verbo debe reaparecer en el problema general (paso 8).</p>'+
+      '<p class="note" style="font-size:12px;margin:8px 0 0;">Verbo en infinitivo (<b>Reducir</b>) e indicador que se quiere mover (<b>el tiempo de atención de entrega</b>). Ese mismo verbo debe reaparecer en el problema general (paso 9).</p>'+
       '<div style="border-top:1px solid #e2ddcd;margin-top:10px;padding-top:9px;">'+
       '<b>Los cuatro errores del ciclo pasado</b>'+
       '<ol class="reqs" style="list-style:decimal;">'+
@@ -1678,7 +1765,7 @@ function render(){
       '<button type="button" class="ejBtn" onclick="excelLinea()">↓ descargar Excel</button></div>'+
       '<div class="ejBox" id="ej_lin" style="display:none;">'+
       '<b>Gesti\u00f3n por procesos y mejora continua.</b>'+
-      '<p class="note" style="font-size:12px;margin:6px 0 0;">Es un paraguas: nombra el campo amplio, no la herramienta. BPMN, RPA o los KPIs son <i>herramientas</i> que van despu\u00e9s, en los problemas espec\u00edficos (paso 9) \u2014 no en la l\u00ednea.</p>'+
+      '<p class="note" style="font-size:12px;margin:6px 0 0;">Es un paraguas: nombra el campo amplio, no la herramienta. BPMN, RPA o los KPIs son <i>herramientas</i> que van despu\u00e9s, en los problemas espec\u00edficos (paso 10) \u2014 no en la l\u00ednea.</p>'+
       '<div style="border-top:1px solid #e2ddcd;margin-top:10px;padding-top:9px;">'+
       '<b>El error que se repitió en tres de cada cuatro grupos</b>'+
       '<p class="note" style="font-size:12.5px;margin:5px 0 8px;">Escribir una <b>herramienta</b> donde va la línea. Casos reales del 2026-1:</p>'+
@@ -1687,7 +1774,7 @@ function render(){
       '<div class="cmpFila"><span class="cmpMal">Clasificación ABC · planificación de transporte</span><span class="cmpFle">→</span><span class="cmpBien">Gestión de inventarios y logística</span></div>'+
       '<div class="cmpFila"><span class="cmpMal">BPM · modelado BPMN</span><span class="cmpFle">→</span><span class="cmpBien">Gestión por procesos y mejora continua</span></div>'+
       '</div>'+
-      '<p class="note" style="font-size:12px;margin:8px 0 0;">Lo de la izquierda no se descarta: <b>reaparece en el paso 9</b> como la herramienta de cada problema específico. Solo estaba en el sitio equivocado.</p>'+
+      '<p class="note" style="font-size:12px;margin:8px 0 0;">Lo de la izquierda no se descarta: <b>reaparece en el paso 10</b> como la herramienta de cada problema específico. Solo estaba en el sitio equivocado.</p>'+
       '<p class="note" style="font-size:12px;margin:6px 0 0;"><b>Cómo distinguirlas:</b> si puedes comprarla, instalarla o certificarte en ella, es una herramienta. La línea es el campo de conocimiento que la enmarca, y sigue siendo la misma aunque cambies de herramienta.</p>'+
       '</div>'+
       '<p class="note" style="font-size:12px;margin:8px 0 0;">Tomado de un trabajo real del curso (apartado de l\u00ednea de investigaci\u00f3n); la empresa se mantiene en reserva.</p>'+
@@ -1999,16 +2086,16 @@ function render(){
       '<p class="note">Sugerencia: elige las 3 de mayor frecuencia (las del 80%). Puedes ajustar con criterio.</p>'+
       selects+
       '<div class="actions"><button class="btnGhost" onclick="go(6)">← Volver al Ishikawa</button>'+
-      '<button class="btn" onclick="p7next()">Continuar al problema general →</button></div></div>';
+      '<button class="btn" onclick="p7next()">Continuar al análisis bibliométrico →</button></div></div>';
   }
-  else if(S.paso===8){
+  else if(S.paso===9){
     var an = analisisCentralProposito();
     h='<div class="card">'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<h2 style="margin:0;">08 · Problema general</h2>'+
+      '<h2 style="margin:0;">09 · Problema general</h2>'+
       '<button type="button" class="ejBtn" onclick="excelProblemas()">↓ descargar Excel</button></div>'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<p class="note" style="margin:0;">El planteamiento del problema general comprende dos momentos. <b>Verificación de coherencia:</b> comprobar que el propósito y el problema central expresen la misma idea. <b>Formulación de la pregunta:</b> redactar la interrogante principal alineada con el tema de investigación. La revisarás con los hallazgos del análisis bibliométrico en el paso 10.</p>'+
+      '<p class="note" style="margin:0;">El planteamiento del problema general comprende dos momentos. <b>Verificación de coherencia:</b> comprobar que el propósito y el problema central expresen la misma idea. <b>Formulación de la pregunta:</b> redactar la interrogante principal alineada con el tema de investigación. La revisarás con los hallazgos del análisis bibliométrico en el paso 8.</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'pg\')">ver ejemplo</button></div>'+
       '<div class="ejBox" id="ej_pg" style="display:none;">'+
       '<b>Cómo se arma, con el caso de la Empresa Alfa:</b>'+
@@ -2063,22 +2150,18 @@ function render(){
       '<textarea rows="3" id="f_pg" style="font-style:italic;" oninput="S.problemaGeneral=this.value;refrescarCoherencia()" placeholder="¿De qué manera… en la empresa '+esc(S.empresa||'[Nombre]')+', '+esc(S.ubicacion||'[lugar]')+', '+anio()+'?">'+esc(S.problemaGeneral)+'</textarea>'+
       '<div id="cohWrap">'+panelCoherencia(S.problemaGeneral||'')+'</div>'+
 
-      '<div class="actions"><button class="btnGhost" onclick="go(7)">← Volver al Pareto</button>'+
-      '<button class="btn" onclick="p8next()">Continuar a específicos →</button></div></div>';
+      '<div class="actions"><button class="btnGhost" onclick="go(8)">← Volver al análisis bibliométrico</button>'+
+      '<button class="btn" onclick="pGeneralNext()">Continuar a específicos →</button></div></div>';
   }
-  else if(S.paso===9){
+  else if(S.paso===10){
     armarEspecificos();
     var pe='';
     S.especificos.forEach(function(e,i){
-      /* Se muestra la cadena completa de lo priorizado, para que el alumno vea de
-         qué causa exacta sale este problema específico. */
-      var cadena = [e.causa, e.sub, e.sub2].filter(function(x){ return x; });
-      var subTxt = cadena.length>1
-        ? '<div class="note" style="margin:0 0 6px;color:#8a948f;">priorizado: '+
-          esc(cadena.join(' \u2192 '))+'</div>'
-        : '';
+      /* Cada nivel de la rama cumple una función distinta y se le dice al alumno
+         cuál: la causa priorizada (casi siempre la raíz) decide la herramienta;
+         la causa principal de su rama es lo que el problema promete reducir. */
+      var subTxt = peCadena(e) + peAvisoMisma(i);
       pe+='<div class="peItem"><div class="peHead"><span class="peTag">PE'+(i+1)+'</span><span class="peCat">'+esc(e.categoria)+'</span></div>'+
-          '<div class="note" style="margin:0 0 6px;">↳ causa: '+esc(e.causa)+'</div>'+
           subTxt+
           '<label>Herramienta enmarcada en la línea</label>'+
           '<input value="'+esc(e.herramienta)+'" oninput="S.especificos['+i+'].herramienta=this.value" placeholder="Técnica o herramienta…">'+
@@ -2092,76 +2175,91 @@ function render(){
           '<p class="note" style="font-size:12px;margin:5px 0 0;">Describe lo que hace <b>tu herramienta sobre esta causa</b>, no lo que quieres lograr en el proyecto: eso ya está en tu propósito.</p>'+
           '<p class="note" style="font-size:12px;margin:5px 0 0;">Los verbos de <b>Bloom</b> son otra familia: describen lo que hace <b>quien investiga</b> («determinar», «evaluar», «diseñar»), no lo que hace la herramienta. Úsalos solo si redactas el objetivo como «Determinar en qué medida…», y no los mezcles con los de arriba en un mismo enunciado.</p>'+
           '</div>'+
-          '<textarea rows="3" class="peProblem" style="font-weight:500;" oninput="S.especificos['+i+'].problema=this.value" placeholder="Problema espec\u00edfico derivado de esta causa\u2026">'+esc(e.problema)+'</textarea></div>';
+          '<textarea rows="3" class="peProblem" style="font-weight:500;" oninput="S.especificos['+i+'].problema=this.value;peRefrescarCirculo('+i+')" placeholder="Problema espec\u00edfico: lo que reduce tu herramienta es la causa principal\u2026">'+esc(e.problema)+'</textarea>'+
+          '<div id="peCirc'+i+'">'+peAvisoCirculo(i)+'</div></div>';
     });
     if(!pe) pe='<p class="note">No hay '+rotuloNivel(true)+' priorizadas. Vuelve al Pareto (paso 7) y prioriza 3.</p>';
     var notaBib = '<div class="varBox" style="margin-top:14px;">'+
-      '<div class="varTit">Estas herramientas son una propuesta, todavía no una decisión</div>'+
-      '<p class="note" style="margin:0;font-size:13px;">Las eliges ahora por criterio técnico, pero quien las confirma es la literatura. En el <b>paso 10</b> harás el análisis bibliométrico y comprobarás si cada una tiene respaldo para el efecto que buscas. Es normal volver aquí y cambiar alguna: eso no es un retroceso, es el método funcionando.</p>'+
+      '<div class="varTit">Cada herramienta sale de tu análisis bibliométrico</div>'+
+      '<p class="note" style="margin:0;font-size:13px;">Elige cada una con lo que mostraron los mapas del <b>paso 8</b> para su causa raíz. Si la que tenías en mente no apareció con respaldo, este es el momento de cambiarla, o de mantenerla y declararlo como limitación del estudio.</p>'+
       '</div>';
     h='<div class="card">'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<h2 style="margin:0;">09 · Problemas específicos y herramientas</h2>'+
+      '<h2 style="margin:0;">10 · Problemas específicos y herramientas</h2>'+
       '<button type="button" class="ejBtn" onclick="excelProblemas()">↓ descargar Excel</button></div>'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<p class="note" style="margin:0;">Cada '+rotuloNivel()+' priorizada en el Pareto genera un problema espec\u00edfico. Compl\u00e9talo con su herramienta enmarcada en la l\u00ednea.</p>'+
+      '<p class="note" style="margin:0;font-size:14.5px;">Cada '+rotuloNivel()+' priorizada en el Pareto genera un problema espec\u00edfico. La <b>causa ra\u00edz</b> decide la herramienta, la que respald\u00f3 tu an\u00e1lisis bibliom\u00e9trico (paso 8). La <b>causa principal</b> de su rama es lo que el problema promete reducir: tu variable dependiente.</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'pe\')">ver ejemplo</button></div>'+
       '<div class="ejBox" id="ej_pe" style="display:none;">PE1: ¿De qué manera el rediseño del flujo de trabajo (BPMN, AS-IS → TO-BE) reduce el tiempo de ciclo del proceso…? · Herramienta: BPMN (sus productos son el SOP y la matriz RACI). PE2: ¿De qué manera la automatización de tareas repetitivas (RPA integrado al ERP) reduce los reprocesos…? · Herramienta: RPA + ERP. PE3: ¿De qué manera el seguimiento de tiempos por etapa (KPIs bajo SCOR) incrementa la cobertura de control…? · Herramienta: KPIs bajo SCOR.</div>'+
       pe+
       notaBib+
-      '<div class="actions"><button class="btnGhost" onclick="go(8)">← Volver al problema general</button>'+
-      '<button class="btn" onclick="go(10)">Continuar → Análisis bibliométrico</button></div></div>';
+      '<div class="actions"><button class="btnGhost" onclick="go(9)">← Volver al problema general</button>'+
+      '<button class="btn" onclick="go(11)">Continuar → Objetivos y variables</button></div></div>';
   }
-  else if(S.paso===10){
+  else if(S.paso===8){
     h='<div class="card">'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<h2 style="margin:0;">10 · Análisis bibliométrico</h2>'+
+      '<h2 style="margin:0;">08 · Análisis bibliométrico</h2>'+
       '<button type="button" class="ejBtn" onclick="excelBibliometrico()">↓ descargar Excel</button></div>'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<p class="note" style="margin:0;">Antes de formular el problema, revisa qué se ha investigado ya. Esto respalda la herramienta que elegiste en el Pareto y confirma que la relación entre tus variables está estudiada.</p>'+
+      '<p class="note" style="margin:0;font-size:14.5px;">Antes de formular el problema, averigua qué se ha investigado sobre las <b>causas raíz</b> que priorizaste en el Pareto. Lo que encuentres aquí es el insumo del <b>problema general (paso 9)</b> y es lo que te dirá <b>qué herramienta usar</b> en cada problema específico (paso 10).</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'bib\')">ver ejemplo</button></div>'+
+
+      '<div class="bibRegla">'+
+      '<div class="bibReglaTit">Aquí sí se apunta a la causa raíz</div>'+
+      '<p>En el resto del planteamiento trabajas con el efecto y con las causas principales. <b>La búsqueda bibliográfica es la excepción</b>: se hace sobre la causa raíz, porque lo que necesitas saber es qué se ha probado para eliminarla.</p>'+
+      '<ol>'+
+      '<li><b>Busca la causa, no la herramienta.</b> La fórmula describe el fenómeno que provoca el problema y el proceso donde ocurre. <b>No pongas el nombre de la herramienta</b> que crees que vas a usar: si la pones, solo encontrarás artículos que hablan de ella y nunca sabrás si había algo mejor. La herramienta es lo que la búsqueda tiene que <b>mostrarte</b>.</li>'+
+      '<li><b>Traduce la causa raíz a términos técnicos en inglés.</b> Las bases científicas no conocen la forma en que tu empresa describe el problema. «Las trampas de vapor operan hasta fallar» se busca como <code>"steam trap" AND (failure OR "condensate accumulation")</code>.</li>'+
+      '<li><b>Haz una búsqueda por cada causa raíz priorizada</b> (P1, P2 y P3). Si juntas fenómenos distintos en una sola fórmula, el mapa de VOSviewer mezcla temas que no tienen relación y no te dice nada.</li>'+
+      '</ol></div>'+
+
       '<div class="ejBox" id="ej_bib" style="display:none;">'+
-      '<div style="font-size:12.5px;margin-bottom:10px;">Ejemplo <b>adaptado</b> del caso Alfa. Fíjate en algo: se hace <b>una búsqueda por cada problema específico</b>, no una sola general. Así cada herramienta que propusiste en el paso 9 queda confirmada —o descartada— por separado.</div>'+
+      '<div style="font-size:12.5px;margin-bottom:10px;">Ejemplo <b>adaptado</b> del caso Alfa, para su causa raíz P1. Con P2 y P3 se repite lo mismo: una pregunta y una fórmula por cada una.</div>'+
+
+      '<b>Causa raíz P1</b><br>'+
+      'Cada solicitud sigue un recorrido distinto según quién la atienda, porque el proceso no está documentado.<br><br>'+
 
       '<b>A · Pregunta preliminar</b><br>'+
-      '¿En qué medida la gestión por procesos y la mejora continua reducen el tiempo de atención de entrega de bienes y/o servicios en empresas de servicios de ingeniería?<br>'+
-      '<i>Y una por cada específico:</i> ¿En qué medida el modelado BPMN reduce el tiempo de ciclo del proceso de atención? · ¿En qué medida la automatización RPA integrada al ERP reduce los reprocesos? · ¿En qué medida los indicadores bajo el modelo SCOR incrementan la cobertura de control?<br><br>'+
+      '¿Qué se ha investigado sobre la variabilidad de los procesos no documentados en empresas de servicios de ingeniería, y qué soluciones se han propuesto para reducirla?<br>'+
+      '<i>Fíjate: la pregunta no nombra ninguna herramienta.</i><br><br>'+
 
       '<b>B · Fórmula de búsqueda</b><br>'+
-      '<code style="font-size:11.5px;display:block;background:#fff;border:1px solid var(--line);border-radius:3px;padding:7px 9px;margin:4px 0 6px;white-space:pre-wrap;">TITLE-ABS-KEY ( ( "business process management" OR "process management" OR "continuous improvement" )\nAND ( "lead time" OR "delivery time" OR "service delivery time" )\nAND ( "engineering services" OR "internal customer" ) )\nAND PUBYEAR &gt; 2018\nAND ( LIMIT-TO ( DOCTYPE , "ar" ) OR LIMIT-TO ( DOCTYPE , "re" ) )</code>'+
-      'Comillas para frases exactas · <b>OR</b> entre sinónimos del mismo concepto · <b>AND</b> entre conceptos distintos. Cada paréntesis es una de tus variables.<br><br>'+
+      '<code style="font-size:11.5px;display:block;background:#fff;border:1px solid var(--line);border-radius:3px;padding:7px 9px;margin:4px 0 6px;white-space:pre-wrap;">TITLE-ABS-KEY ( ( "process variability" OR "non-standardized process*" OR "undocumented process*" )\nAND ( "lead time" OR "cycle time" OR "service delivery" )\nAND ( "engineering services" OR "service operations" OR "professional services" ) )\nAND PUBYEAR &gt; 2018\nAND ( LIMIT-TO ( DOCTYPE , "ar" ) OR LIMIT-TO ( DOCTYPE , "re" ) )</code>'+
+      'Primer paréntesis: <b>la causa raíz</b>. Segundo: lo que esa causa produce. Tercero: el contexto. <b>Ningún paréntesis nombra BPMN</b>, aunque el grupo ya lo tenía en mente.<br>'+
+      'Comillas para frases exactas · <b>OR</b> entre sinónimos del mismo concepto · <b>AND</b> entre conceptos distintos.<br><br>'+
 
       '<b>C · Levantamiento de datos</b><br>'+
-      'Base: Scopus. Registros: 214 documentos (2019–2025), artículos y revisiones, inglés y español. Al exportar el CSV, marca las casillas de <b>citas, autores, palabras clave y afiliación</b>: sin esas columnas, Bibliometrix no puede construir los mapas.<br><br>'+
+      'Base: Scopus. Registros: 87 documentos (2019–2025), artículos y revisiones. Al exportar el CSV, marca las casillas de <b>citas, autores, palabras clave y afiliación</b>: sin esas columnas, Bibliometrix no puede construir los mapas.<br><br>'+
 
       '<b>D · Construcción del material</b><br>'+
-      '<b>VOSviewer</b> — co-ocurrencia de palabras clave, umbral mínimo de 5 ocurrencias, 4 clústeres. <b>Bibliometrix</b> — mapa temático (temas motores, nicho, básicos y emergentes), análisis factorial y producción anual.<br>'+
+      '<b>VOSviewer</b> — co-ocurrencia de palabras clave, umbral mínimo de 5 ocurrencias, 4 clústeres. <b>Bibliometrix</b> — mapa temático (temas motores, nicho, básicos y emergentes) y producción anual.<br>'+
       '<i>El umbral importa:</i> muy bajo satura el mapa de términos irrelevantes; muy alto deja fuera tu propio tema. Entre 5 y 15 suele funcionar.<br><br>'+
 
       '<b>E · Hallazgos, conclusiones y recomendaciones</b><br>'+
-      '<b>Hallazgos.</b> En el mapa temático, <i>process management</i> y <i>continuous improvement</i> aparecen como temas motores —alta densidad y alta centralidad—, lo que confirma que la línea está consolidada. <i>Lead time</i> se conecta con ellos a través de <i>process monitoring</i> y <i>six sigma</i>, que respalda medir el tiempo de atención como variable dependiente. La automatización con RPA aparece en un clúster emergente: hay menos literatura, así que conviene citar los pocos estudios recientes y no darla por probada.<br>'+
-      '<b>Conclusiones.</b> Las tres herramientas del Pareto tienen respaldo, pero con distinta madurez: BPMN y los KPIs están en temas consolidados; el RPA está en formación. La relación entre gestión por procesos y tiempo de entrega está documentada en servicios, no solo en manufactura, que es lo que hacía falta comprobar para el caso.<br>'+
-      '<b>Recomendaciones.</b> Priorizar los artículos del clúster de servicios para el marco teórico; usar los términos que la literatura ya emplea —<i>lead time</i> antes que <i>tiempo de espera</i>— al redactar el problema general; y guardar el CSV, porque el mismo archivo alimenta después el estado del arte.</div>'+
+      '<b>Hallazgos.</b> En el mapa, <i>process variability</i> se conecta sobre todo con <i>process modeling</i>, <i>BPMN</i> y <i>process standardization</i>: la literatura ataca esta causa modelando y estandarizando el proceso. También aparece <i>lean service</i>, que el grupo no había considerado.<br>'+
+      '<b>Conclusiones.</b> El modelado BPMN tiene respaldo para esta causa raíz, y ahora el grupo puede decir <b>por qué</b> lo elige: no porque lo conocía, sino porque es lo que la literatura usa contra la variabilidad de procesos no documentados. <i>Lean service</i> queda como alternativa razonable.<br>'+
+      '<b>Recomendaciones.</b> En el paso 9, usar los términos de la literatura —<i>lead time</i> antes que <i>tiempo de espera</i>— al redactar el problema general. En el paso 10, proponer BPMN para el problema específico que sale de esta rama. Guardar el CSV: alimenta después el estado del arte.</div>'+
 
-      visorDefinido()+
+      visorDefinido(true)+
 
       '<div class="blockLbl" style="margin-top:20px;">◆ A · Cuestionamiento</div>'+
       '<label>Pregunta de investigación preliminar</label>'+
-      editorRico('bibPregunta', S.bibPregunta, 'Parte de tu propósito y tus variables: ¿cómo influye X en Y?')+
-      '<p class="note" style="font-size:12px;margin:4px 0 0;">No es todavía el problema general: es la pregunta con la que vas a buscar literatura.</p>'+
+      editorRico('bibPregunta', S.bibPregunta, 'Una por cada causa raíz. P1: ¿Qué se ha investigado sobre [causa raíz] en [proceso o sector], y qué soluciones se han propuesto?')+
+      '<p class="note" style="font-size:13px;margin:4px 0 0;">No es todavía el problema general: es la pregunta con la que vas a buscar literatura. Escribe <b>una por cada causa raíz priorizada</b> (P1, P2, P3) y <b>no nombres ninguna herramienta</b>.</p>'+
 
       '<div class="blockLbl" style="margin-top:18px;">◆ B · Búsqueda eficiente</div>'+
       '<label>Fórmula de búsqueda</label>'+
-      editorRico('bibFormula', S.bibFormula, '( "term1" OR "term2" ) AND ( "term3" )')+
-      '<p class="note" style="font-size:12px;margin:4px 0 0;">Usa comillas para frases exactas, <b>OR</b> entre sinónimos y <b>AND</b> entre conceptos distintos. Una fórmula bien armada es lo que separa 40 resultados útiles de 4000 inservibles.</p>'+
+      editorRico('bibFormula', S.bibFormula, 'P1: ( "causa raíz" OR "sinónimo" ) AND ( "lo que produce" ) AND ( "proceso o sector" )')+
+      '<p class="note" style="font-size:12px;margin:4px 0 0;">Usa comillas para frases exactas, <b>OR</b> entre sinónimos y <b>AND</b> entre conceptos distintos. Una fórmula bien armada es lo que separa 40 resultados útiles de 4000 inservibles. Recuerda: <b>una fórmula por cada causa raíz</b>, en inglés técnico y <b>sin el nombre de la herramienta</b>.</p>'+
 
       '<div class="blockLbl" style="margin-top:18px;">◆ C · Levantamiento de datos</div>'+
       '<div class="row2"><div><label>Base de datos científica</label>'+
       '<input value="'+esc(S.bibBase)+'" oninput="S.bibBase=this.value" placeholder="Ej. Scopus, Web of Science, Dimensions"></div>'+
       '<div><label>Registros obtenidos</label>'+
-      '<input value="'+esc(S.bibRegistros)+'" oninput="S.bibRegistros=this.value" placeholder="Ej. 187 documentos, 2019–2025"></div></div>'+
+      '<input value="'+esc(S.bibRegistros)+'" oninput="S.bibRegistros=this.value" placeholder="Ej. P1: 87 · P2: 132 · P3: 64 documentos, 2019–2025"></div></div>'+
       '<label>Enlace al archivo CSV exportado</label>'+
-      '<input value="'+esc(S.bibCsv)+'" oninput="S.bibCsv=this.value" placeholder="Pega aquí el enlace de Drive a tu CSV (con permiso de lectura)">'+
+      '<input value="'+esc(S.bibCsv)+'" oninput="S.bibCsv=this.value" placeholder="Enlace a la carpeta de Drive con los CSV de cada búsqueda (con permiso de lectura)">'+
       '<p class="note" style="font-size:12px;margin:4px 0 0;">Sube el CSV a tu Drive, dale permiso de lectura y pega el enlace. El aplicativo guarda el enlace, no el archivo.</p>'+
 
       '<div class="blockLbl" style="margin-top:18px;">◆ D · Construcción del material de análisis</div>'+
@@ -2170,18 +2268,19 @@ function render(){
 
       '<div class="blockLbl" style="margin-top:18px;">◆ E · Informe técnico</div>'+
       '<label>Hallazgos y resultados</label>'+
-      editorRico('bibHallazgos', S.bibHallazgos, 'Qué encontraste y cómo respalda tu herramienta y tus variables…')+
+      editorRico('bibHallazgos', S.bibHallazgos, 'Para cada causa raíz: con qué temas y herramientas se conecta en los mapas…')+
       '<label>Conclusiones y recomendaciones</label>'+
-      editorRico('bibConclusiones', S.bibConclusiones, 'Qué concluyes de la revisión y qué recomiendas para tu proyecto…')+
+      editorRico('bibConclusiones', S.bibConclusiones, 'Qué herramienta tiene respaldo para cada causa raíz, y qué recomiendas para el problema general…')+
       '<div class="varBox" style="margin-top:12px;">'+
-      '<div class="varTit">Antes de continuar · qué debes revisar con estos hallazgos</div>'+
-      '<p class="note" style="margin:0 0 8px;font-size:13px;"><b>Las herramientas de tus problemas específicos (paso 9).</b> La literatura debe mostrar que cada una se ha usado para el efecto que buscas. Si alguna no aparece en los mapas, o aparece en un tema apenas emergente, tienes dos salidas: sustituirla por otra con respaldo, o mantenerla y declararlo como limitación del estudio. Los mapas también pueden sugerirte herramientas que no habías considerado.</p>'+
-      '<p class="note" style="margin:0 0 8px;font-size:13px;"><b>La línea de investigación (paso 4).</b> Si los hallazgos muestran que la literatura aborda tu problema desde otro marco conceptual, o que tu línea apenas figura en los mapas, vuelve al paso 4 y ajústala.</p>'+
-      '<p class="note" style="margin:0;font-size:13px;"><b>El problema general (paso 8).</b> Contrástalo con los términos que la literatura ya emplea. Si tu pregunta nombra el fenómeno de otra forma, conviene alinearla antes de pasar a los objetivos.</p>'+
+      '<div class="varTit">Antes de continuar · para qué te sirve lo que encontraste</div>'+
+      '<p class="note" style="margin:0 0 8px;font-size:13px;"><b>El problema general (paso 9).</b> Redáctalo con los términos que la literatura ya emplea para tu fenómeno. Si tu pregunta lo nombra de otra forma, alinéala ahora.</p>'+
+      '<p class="note" style="margin:0 0 8px;font-size:13px;"><b>Las herramientas de tus problemas específicos (paso 10).</b> Elige cada una a partir de lo que mostraron los mapas para su causa raíz. Si la herramienta que tenías en mente no aparece, o aparece solo en un tema emergente, tienes dos salidas: cambiarla por la que sí tiene respaldo, o mantenerla y declararlo como limitación del estudio.</p>'+
+      '<p class="note" style="margin:0;font-size:13px;"><b>La línea de investigación (paso 4).</b> Si los hallazgos muestran que la literatura aborda tu problema desde otro marco conceptual, o que tu línea apenas figura en los mapas, vuelve al paso 4 y ajústala.</p>'+
+
       '</div>'+
 
-      '<div class="actions"><button class="btnGhost" onclick="go(9)">← Volver a Específicos</button>'+
-      '<button class="btn" onclick="p10next()">Continuar → Objetivos</button></div></div>';
+      '<div class="actions"><button class="btnGhost" onclick="go(7)">← Volver al Pareto</button>'+
+      '<button class="btn" onclick="pBibNext()">Continuar → Problema general</button></div></div>';
   }
   else if(S.paso===11){
     armarEspecificos();
@@ -2192,7 +2291,7 @@ function render(){
           '<div class="note" style="margin:0 0 6px;">↳ PE'+(i+1)+': '+esc(e.problema||'—')+'</div>'+
           '<label>Objetivo específico</label>'+
           '<div class="sugBox" style="margin:0 0 6px;font-size:12.5px;"><b>PE'+(i+1)+':</b> '+
-          esc(e.problema || '— sin redactar (paso 9)')+'</div>'+
+          esc(e.problema || '— sin redactar (paso 10)')+'</div>'+
           '<button type="button" class="ejBtn" style="margin:0 0 6px;" onclick="proponerOE('+i+')">proponer borrador</button>'+
           '<textarea rows="3" oninput="S.especificos['+i+'].objetivo=this.value" placeholder="Objetivo específico…">'+esc(e.objetivo||'')+'</textarea>'+
           '<div class="varBox" style="margin-top:10px;">'+
@@ -2204,7 +2303,7 @@ function render(){
           contrasteVariables(e.problema, e.objetivo)+
           '</div></div>';
     });
-    if(!oe) oe='<p class="note">Aún no hay problemas específicos. Vuelve al paso 9.</p>';
+    if(!oe) oe='<p class="note">Aún no hay problemas específicos. Vuelve al paso 10.</p>';
     h='<div class="card">'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
       '<h2 style="margin:0;">11 · Objetivos y variables</h2>'+
@@ -2220,7 +2319,7 @@ function render(){
 
       visorDefinido()+
       '<div class="blockLbl" style="margin-top:20px;">◆ Objetivo general</div>'+
-      '<div class="sugBox" style="margin:0 0 8px;"><b>Problema general (paso 8):</b><br>'+
+      '<div class="sugBox" style="margin:0 0 8px;"><b>Problema general (paso 9):</b><br>'+
       esc(S.problemaGeneral || '— todavía sin redactar')+'</div>'+
       '<p class="note" style="font-size:12px;margin:0 0 6px;">El objetivo <b>invierte el problema general</b>: el mismo verbo pasa a infinitivo y encabeza, el efecto va delante y el medio detrás, tras «mediante». Los específicos hacen lo mismo con su propio problema.</p>'+
       '<button type="button" class="ejBtn" style="margin:0 0 6px;" onclick="proponerOG()">proponer borrador</button>'+
@@ -2247,7 +2346,7 @@ function render(){
           '<span class="peCat">VI: '+esc(viDe(e)||'—')+'</span></div>'+
           '<div class="note" style="margin:0 0 6px;">↳ OE'+(i+1)+': '+esc(e.objetivo||'—')+'</div>'+
           '<div class="varBox">'+
-          '<div class="varFija"><span class="varEt">VD · declarada en el paso 10</span>'+
+          '<div class="varFija"><span class="varEt">VD · declarada en el paso 11</span>'+
           '<span class="varVal">'+esc(e.vd||'— sin declarar')+'</span></div>'+
           '<label>Indicador de la VD <span class="oblig">— así se medirá</span></label>'+
           '<input value="'+esc(e.indicador||'')+'" oninput="S.especificos['+i+'].indicador=this.value" placeholder="Ej. % de reducción del tiempo de ciclo (meta 20–25%)">'+
@@ -2258,7 +2357,7 @@ function render(){
           '<button type="button" class="ejBtn" style="margin:0 0 6px;" onclick="proponerHE('+i+')">proponer borrador</button>'+
           '<textarea rows="3" oninput="S.especificos['+i+'].hipotesis=this.value" placeholder="Afirmación, no pregunta…">'+esc(e.hipotesis||'')+'</textarea></div>';
     });
-    if(!he) he='<p class="note">Aún no hay objetivos específicos. Vuelve al paso 10.</p>';
+    if(!he) he='<p class="note">Aún no hay objetivos específicos. Vuelve al paso 11.</p>';
     h='<div class="card">'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
       '<h2 style="margin:0;">12 · Indicadores e hipótesis</h2>'+
@@ -2275,7 +2374,7 @@ function render(){
       visorDefinido()+
       '<div class="blockLbl" style="margin-top:20px;">◆ Indicador general</div>'+
       '<div class="varBox">'+
-      '<div class="varFija"><span class="varEt">VD · declarada en el paso 10</span>'+
+      '<div class="varFija"><span class="varEt">VD · declarada en el paso 11</span>'+
       '<span class="varVal">'+esc(S.varDep||'— sin declarar')+'</span></div>'+
       '<label>Indicador de la VD <span class="oblig">— así se medirá</span></label>'+
       '<input value="'+esc(S.indicadorGeneral)+'" oninput="S.indicadorGeneral=this.value" placeholder="Ej. % de reducción del tiempo de atención (meta ≥ 40%)">'+
@@ -2372,7 +2471,7 @@ function render(){
       '<button type="button" class="ejBtn" onclick="excelReferencias()">↓ descargar Excel</button></div>'+
       '<p class="note">Este paso no va después de los otros: va <b>a lo largo</b> de los trece. Cada fuente que consultes —al describir el problema, al elegir la línea, al hacer el análisis bibliométrico— se registra aquí en el momento, no al final. Dejarlo para el cierre es lo que obliga a reconstruir de memoria de dónde salió cada dato.</p>'+
       '<div class="varBox"><div class="varTit">Dónde se nota</div>'+
-      '<p class="note" style="margin:0;font-size:13px;">El <b>paso 10</b> es el que más alimenta tu biblioteca: los documentos que salen de la búsqueda en Scopus se importan directo con el Web Importer y quedan listos para citar. Y el grupo de trabajo evita el problema clásico de entregar un informe donde cada integrante citó una edición distinta del mismo libro.</p></div>'+
+      '<p class="note" style="margin:0;font-size:13px;">El <b>paso 8</b> es el que más alimenta tu biblioteca: los documentos que salen de la búsqueda en Scopus se importan directo con el Web Importer y quedan listos para citar. Y el grupo de trabajo evita el problema clásico de entregar un informe donde cada integrante citó una edición distinta del mismo libro.</p></div>'+
       campos+
       '<div class="actions"><button class="btnGhost" onclick="go(13)">← Volver a la matriz</button>'+
       '<button class="btn" onclick="guardar()" id="btnGuardar">Guardar en QuintaDB</button></div></div>';
@@ -2813,11 +2912,11 @@ function p7next(){
   if(elegidas.length<3) return toast('Selecciona las 3 '+rotuloNivel(true)+' priorizadas',true);
   armarEspecificos(); go(8);
 }
-// 10 Análisis bibliométrico -> 11 Objetivos y variables
-function p10next(){
+// 08 Análisis bibliométrico -> 09 Problema general
+function pBibNext(){
   if(!String(S.bibPregunta||'').trim()) return toast('Escribe la pregunta de investigación preliminar',true);
   if(!String(S.bibFormula||'').trim()) return toast('Escribe la fórmula de búsqueda',true);
-  go(11);
+  go(9);
 }
 
 // Genera (una vez) el PNG del Ishikawa de ejemplo de Valeria y lo inyecta en el recuadro
@@ -3225,7 +3324,7 @@ var PQ_ALERTAS = [
   [/\b(culpa|negligencia|descuido|desinter[eé]s|irresponsabilidad|olvid[oó]|no\s+quiso|mala\s+fe)\b/i,
    'Señala a <b>una persona</b>. La rúbrica pide fallas del proceso o del sistema: ¿qué permitió que eso pasara?'],
   [/\b(se\s+debe|hay\s+que|se\s+debería|habría\s+que|es\s+necesario)\s+\w+/i,
-   'Esto es <b>lo que propones hacer</b>, no la causa. Guárdalo para el paso 9; aquí va lo que ocurre.']
+   'Esto es <b>lo que propones hacer</b>, no la causa. Guárdalo para el paso 10; aquí va lo que ocurre.']
 ];
 
 function pqAlerta(txt){
@@ -3691,7 +3790,7 @@ function marcaPrior(cat, causa, sb, sb2){
 
 /* Aviso que explica el resaltado. Si todavía no hay nada priorizado, dice
    dónde se hace; si ya lo hay, recuerda que esas tres son las que pasan al
-   paso 9 como problemas específicos. */
+   paso 10 como problemas específicos. */
 function leyendaPrior(){
   var n = cuantasPriorizadas();
   if(!n){
@@ -3709,7 +3808,8 @@ function leyendaPrior(){
          '<div class="priChips">'+etiquetas+'</div>'+
          '<p class="note" style="font-size:12.5px;margin:8px 0 0;">'+
          'Están resaltadas en el árbol de abajo, y la cadena que lleva hasta cada una queda en tono suave. '+
-         'Estas tres son las que en el <b>paso 9</b> se convierten en tus problemas específicos: '+
+         'Con estas tres harás la <b>búsqueda bibliográfica del paso 8</b>, y en el <b>paso 10</b> cada una genera un problema específico: '+
+         'la causa priorizada decide la herramienta, y la causa principal de su rama es lo que el problema promete reducir. '+
          'si cambias su redacción aquí, vuelve al paso 7 para que el Pareto las reconozca.</p>'+
          '</div>';
 }
@@ -3839,12 +3939,11 @@ function setPriorizada(pi,key){
   render();
 }
 
-// 08 Problema general -> 09 Problemas específicos
-// 08 Problema general -> 09 Problemas específicos
-function p8next(){
+// 09 Problema general -> 10 Problemas específicos y herramientas
+function pGeneralNext(){
   S.problemaGeneral=val('f_pg');
   if(!S.problemaGeneral.trim()) return toast('Redacta el problema general',true);
-  armarEspecificos(); go(9);
+  armarEspecificos(); go(10);
 }
 function val(id){ var e=document.getElementById(id); return e?e.value:''; }
 
@@ -3885,13 +3984,13 @@ function capturarPasoActual(){
     case 5:
       if(document.getElementById('f_tema')) S.tema=val('f_tema');
       break;
-    case 8:
-      // El problema general se redacta en el paso 8.
+    case 9:
+      // El problema general se redacta en el paso 9.
       // nunca encontraba el campo: si el alumno escribía el PG y pulsaba
       // Guardar sin pasar por Continuar, se perdía.
       if(document.getElementById('f_pg')) S.problemaGeneral=val('f_pg');
       break;
-    // 6 (Ishikawa), 7 (Pareto) y 9 (Específicos) guardan en el estado vía oninput/onchange
+    // 6 (Ishikawa), 7 (Pareto), 8 (Bibliométrico) y 10 (Específicos) guardan en el estado vía oninput/onchange
   }
 }
 
@@ -4008,7 +4107,7 @@ function borradorObjetivo(pregunta){
 var VERBOS_INFINITIVO = (function(){
   var m = {};
   for(var inf in VERBOS_PRESENTE){ m[VERBOS_PRESENTE[inf]] = inf; }
-  /* Los que ofrece el desplegable del paso 9 y no están en la otra tabla */
+  /* Los que ofrece el desplegable del paso 10 y no están en la otra tabla */
   var extra = { suprime:'suprimir', corrige:'corregir', subsana:'subsanar',
                 previene:'prevenir', evita:'evitar', mitiga:'mitigar',
                 controla:'controlar', estandariza:'estandarizar' };
@@ -4106,7 +4205,7 @@ function objetivoDesdePregunta(preg){
 
 function proponerOG(){
   if(!String(S.problemaGeneral||'').trim()){
-    toast('Redacta primero el problema general (paso 8)', true); return;
+    toast('Redacta primero el problema general (paso 9)', true); return;
   }
   var t = objetivoDesdePregunta(S.problemaGeneral);
   if(!t){
@@ -4121,11 +4220,11 @@ function proponerOG(){
 function proponerOE(i){
   var e = S.especificos[i];
   if(!e || !String(e.problema||'').trim()){
-    toast('Ese problema específico está vacío (paso 9)', true); return;
+    toast('Ese problema específico está vacío (paso 10)', true); return;
   }
   var t = objetivoDesdePregunta(e.problema);
   if(!t){
-    toast('No se reconoce el verbo del problema específico. Elígelo en el desplegable del paso 9.', true);
+    toast('No se reconoce el verbo del problema específico. Elígelo en el desplegable del paso 10.', true);
     return;
   }
   e.objetivo = t;
@@ -4151,7 +4250,7 @@ function hipotesisDesdePregunta(preg){
 
 function proponerHG(){
   if(!String(S.problemaGeneral||'').trim()){
-    toast('Redacta primero el problema general (paso 8)', true); return;
+    toast('Redacta primero el problema general (paso 9)', true); return;
   }
   var t = hipotesisDesdePregunta(S.problemaGeneral);
   if(!t){ toast('No se reconoce el verbo del problema general', true); return; }
@@ -4163,7 +4262,7 @@ function proponerHG(){
 function proponerHE(i){
   var e = S.especificos[i];
   if(!e || !String(e.problema||'').trim()){
-    toast('Ese problema específico está vacío (paso 9)', true); return;
+    toast('Ese problema específico está vacío (paso 10)', true); return;
   }
   var t = hipotesisDesdePregunta(e.problema);
   if(!t){ toast('No se reconoce el verbo del problema específico', true); return; }
@@ -4174,12 +4273,35 @@ function proponerHE(i){
 
 // Visor de solo lectura: recuerda lo que ya quedó definido en los pasos
 // anteriores, para no tener que retroceder a consultarlo.
-function visorDefinido(){
+/* En el paso 8 (bibliométrico) todavía no hay problemas redactados: lo que
+   sirve ahí es tener a la vista qué se va a buscar —las tres causas raíz
+   priorizadas— y de qué rama sale cada una. */
+function visorBib(){
+  var h = '<div class="visor"><div class="visorTit">Lo que vas a buscar</div>';
+  if(S.efectoCentral) h += '<div class="visorFila"><span class="visorEt">Problema central</span>'+
+                           '<span class="visorVal">'+esc(S.efectoCentral)+'</span></div>';
+  var hay = false;
+  (S.priorizadas||[]).forEach(function(p, i){
+    if(!p) return; hay = true;
+    var raiz = p.sub2 || p.sub || p.causa;
+    var nivel = p.sub2 ? 'causa raíz' : (p.sub ? 'subcausa' : 'causa');
+    h += '<div class="visorFila"><span class="visorEt">P'+(i+1)+' · '+nivel+'</span>'+
+         '<span class="visorVal"><b>'+esc(raiz)+'</b>'+
+         (raiz !== p.causa ? '<br><span class="visorRama">rama: '+esc(p.causa)+'</span>' : '')+
+         '</span></div>';
+  });
+  if(!hay) h += '<div class="visorFila"><span class="visorEt">Causas raíz</span>'+
+                '<span class="visorVal">— aún no priorizas en el Pareto (paso 7)</span></div>';
+  return h + '</div>';
+}
+
+function visorDefinido(modoBib){
+  if(modoBib) return visorBib();
   var f = [];
   if (lineaTexto()) f.push(['L\u00ednea', lineaTexto()]);
   if (S.proposito)  f.push(['Propósito', S.proposito]);
   if (S.tema)       f.push(['Tema', S.tema]);
-  f.push(['Problema general', S.problemaGeneral || '\u2014 sin definir (paso 8)']);
+  f.push(['Problema general', S.problemaGeneral || '\u2014 sin definir (paso 9)']);
   if (S.bibPregunta) f.push(['Pregunta bibliom.', S.bibPregunta]);
 
   var h = '<div class="visor"><div class="visorTit">Lo que ya definiste</div>';
@@ -4191,7 +4313,7 @@ function visorDefinido(){
     S.especificos.forEach(function(e,i){
       h += '<div class="visorFila"><span class="visorEt">PE'+(i+1)+
            (e.herramienta ? ' \u00b7 '+esc(e.herramienta) : '')+'</span>'+
-           '<span class="visorVal">'+esc(e.problema||'\u2014 sin redactar (paso 9)')+'</span></div>';
+           '<span class="visorVal">'+esc(e.problema||'\u2014 sin redactar (paso 10)')+'</span></div>';
     });
   } else {
     h += '<div class="visorFila"><span class="visorEt">PE</span>'+
@@ -4324,7 +4446,7 @@ function excelPareto(){
 }
 
 function excelBibliometrico(){
-  descargarCSV(nombreArchivo('10_analisis-bibliometrico'), [
+  descargarCSV(nombreArchivo('08_analisis-bibliometrico'), [
     ['Fase','Contenido'],
     ['A · Pregunta preliminar', txtPlano(S.bibPregunta)],
     ['B · Fórmula de búsqueda', txtPlano(S.bibFormula)],
@@ -4343,7 +4465,7 @@ function excelProblemas(){
   S.especificos.forEach(function(e,i){
     filas.push(['Específico '+(i+1), e.herramienta, e.problema]);
   });
-  descargarCSV(nombreArchivo('09_problemas'), filas);
+  descargarCSV(nombreArchivo('09-10_problemas'), filas);
 }
 
 function excelObjetivos(){
