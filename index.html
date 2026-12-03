@@ -2168,11 +2168,11 @@ function render(){
           '<label style="margin-top:10px;">Problema específico</label>'+
           '<button type="button" class="ejBtn" style="margin:0 0 6px;" onclick="proponerPE('+i+')">armar desde la herramienta</button>'+
           '<div class="varBox" style="margin:0 0 8px;border-left-color:#2f6d6a;">'+
-          '<div class="varTit" style="color:#2f6d6a;">¿Qué le hace tu herramienta a esta causa?</div>'+
+          '<div class="varTit" style="color:#2f6d6a;">¿Qué le hace tu herramienta a la causa principal?</div>'+
           '<select onchange="elegirVerboPE('+i+',this.value)">'+opcionesVerbo(e.verbo)+'</select>'+
           campoVerboLibre(i, e)+
           '<p class="note" style="font-size:12px;margin:6px 0 0;">El verbo fija la meta que tendrás que demostrar en el <b>paso 12</b>: si dices <b>elimina</b>, tu indicador tiene que llegar a cero; si dices <b>reduce</b>, basta un porcentaje de mejora. Ante la duda, el verbo más modesto es más defendible: es peor prometer eliminar y quedarse a medias que reducir y superarlo.</p>'+
-          '<p class="note" style="font-size:12px;margin:5px 0 0;">Describe lo que hace <b>tu herramienta sobre esta causa</b>, no lo que quieres lograr en el proyecto: eso ya está en tu propósito.</p>'+
+          '<p class="note" style="font-size:13px;margin:5px 0 0;">El verbo va sobre la <b>causa principal</b>, que es tu VD, no sobre la causa raíz. La herramienta <b>corrige</b> la causa raíz y, como consecuencia, <b>reduce</b> la causa principal: por eso «reduce» suele ser el verbo correcto. Tampoco describas lo que quieres lograr en todo el proyecto: eso ya está en tu propósito.</p>'+
           '<p class="note" style="font-size:12px;margin:5px 0 0;">Los verbos de <b>Bloom</b> son otra familia: describen lo que hace <b>quien investiga</b> («determinar», «evaluar», «diseñar»), no lo que hace la herramienta. Úsalos solo si redactas el objetivo como «Determinar en qué medida…», y no los mezcles con los de arriba en un mismo enunciado.</p>'+
           '</div>'+
           '<textarea rows="3" class="peProblem" style="font-weight:500;" oninput="S.especificos['+i+'].problema=this.value;peRefrescarCirculo('+i+')" placeholder="Problema espec\u00edfico: lo que reduce tu herramienta es la causa principal\u2026">'+esc(e.problema)+'</textarea>'+
