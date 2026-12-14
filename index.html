@@ -1038,16 +1038,16 @@ function armarProblemaEspecifico(i){
               (String(e.vd||'').trim() ? ((pr && pr.verbo) || 'mejora') : 'reduce/elimina');
   var herr = String(e.herramienta||'').trim();
   if(!herr) return '';
-  /* Lo que el problema promete reducir es la CAUSA PRINCIPAL de la rama, no la
+  /* Lo que el problema promete reducir es la CAUSA DIRECTA de la rama, no la
      causa raíz priorizada. Una causa raíz bien redactada nombra justo lo que la
      herramienta cambia («el mantenimiento se hace solo cuando falla»), y medirla
      vuelve el problema circular: implantar mantenimiento preventivo reduce el
-     correctivo por definición. La causa principal («paradas imprevistas de la
+     correctivo por definición. La causa directa («paradas imprevistas de la
      engomadora») sí es un fenómeno que se mide antes y después. La causa raíz
      decide la herramienta; eso ya está en la línea «mediante». */
   var efecto = String(e.vd||'').trim() ||
-               ('[la causa principal escrita como algo que se mide — deriva de: «' +
-                (e.causa || 'la causa principal') + '»]');
+               ('[la causa directa escrita como algo que se mide — deriva de: «' +
+                (e.causa || 'la causa directa') + '»]');
   return ('¿De qué manera la aplicación de ' + herr).replace(/\bde el\b/,'del') +
          ' ' + verbo + ' ' + efecto + ' ' + contextoEmpresa().replace(/\.$/,'') + '?';
 }
@@ -1062,11 +1062,11 @@ function peCadena(e){
          '<span class="peUso">→ tu herramienta tiene que atacar esto</span></div>';
     if(e.sub2 && e.sub)
       h += '<div class="peNivel peNivMedio"><span class="peEt">a través de</span><span class="peTxt">'+esc(e.sub)+'</span></div>';
-    h += '<div class="peNivel peNivCausa"><span class="peEt">Causa principal de esa rama</span>'+
+    h += '<div class="peNivel peNivCausa"><span class="peEt">Causa directa de esa rama</span>'+
          '<span class="peTxt">'+esc(e.causa)+'</span>'+
          '<span class="peUso">→ esto es lo que tu problema promete reducir: tu VD</span></div>';
   } else {
-    h += '<div class="peNivel peNivCausa"><span class="peEt">Causa principal que priorizaste</span>'+
+    h += '<div class="peNivel peNivCausa"><span class="peEt">Causa directa que priorizaste</span>'+
          '<span class="peTxt">'+esc(e.causa)+'</span>'+
          '<span class="peUso">→ tu herramienta la ataca y es lo que mides</span></div>';
   }
@@ -1081,7 +1081,7 @@ function peAvisoMisma(i){
     if(k !== i && o.categoria === e.categoria && o.causa === e.causa) otros.push('PE'+(k+1));
   });
   if(!otros.length) return '';
-  return '<div class="peAviso">⚠ <b>'+otros.join(' y ')+'</b> sale de la misma causa principal. '+
+  return '<div class="peAviso">⚠ <b>'+otros.join(' y ')+'</b> sale de la misma causa directa. '+
          'Los dos tendrían la misma variable dependiente. Conviene <b>fusionarlos</b> en un solo problema '+
          'específico con las dos herramientas, o precisar qué aspecto medible de la causa reduce cada uno.</div>';
 }
@@ -1102,9 +1102,9 @@ function peAvisoCirculo(i){
     else if(kr.indexOf(w) !== -1) nr++;
   });
   if(nr < 2 || nr <= nc) return '';
-  return '<div class="peAviso peAvisoFuerte">⚠ <b>Tu problema parece medir la causa raíz, no la causa principal.</b> '+
+  return '<div class="peAviso peAvisoFuerte">⚠ <b>Tu problema parece medir la causa raíz, no la causa directa.</b> '+
          'Si tu herramienta es justamente lo que corrige «'+esc(raiz)+'», el problema se responde solo y no hay nada que demostrar. '+
-         'Lo que debe reducir es la causa principal: <b>«'+esc(e.causa)+'»</b>, escrita como algo que se mide antes y después.</div>';
+         'Lo que debe reducir es la causa directa: <b>«'+esc(e.causa)+'»</b>, escrita como algo que se mide antes y después.</div>';
 }
 function peRefrescarCirculo(i){
   var d = document.getElementById('peCirc'+i);
@@ -1914,7 +1914,7 @@ function render(){
              (plegada
                ? '<div class="catResumen" onclick="plegarCat('+ci+')">'+esc(cuentaCat(cat))+' · pulsa para abrir</div>'
                : '<div class="rama rama1">'+items+'</div>'+
-                 '<input class="addInput" style="width:100%;" placeholder="+ causa principal" '+
+                 '<input class="addInput" style="width:100%;" placeholder="+ causa directa" '+
                  'onkeydown="if(event.key===\'Enter\'){var v=this.value;this.value=\'\';if(v.trim())agregarCausa('+ci+',v);}" onblur="var v=this.value;this.value=\'\';if(v.trim())agregarCausa('+ci+',v);">')+
              '</div>';
     });
@@ -1926,7 +1926,7 @@ function render(){
       '<h2 style="margin:0;">06 · Diagrama de Ishikawa</h2>'+
       '<button type="button" class="ejBtn" onclick="excelIshikawa()">↓ descargar Excel</button></div>'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<p class="note" style="margin:0;">El efecto (cabeza del pescado) es el problema central. Cada categoría admite causas principales y, dentro de ellas, <b>subcausas</b> (segundo nivel). Puedes renombrar o eliminar las categorías (6M) y añadir nuevas.</p>'+
+      '<p class="note" style="margin:0;">El efecto (cabeza del pescado) es el problema central. Cada categoría admite causas directas y, dentro de ellas, <b>subcausas</b> (segundo nivel). Puedes renombrar o eliminar las categorías (6M) y añadir nuevas.</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'ishi\');dibujarEjemploIshikawa()">ver ejemplo</button></div>'+
       '<div class="ejBox" id="ej_ishi" style="display:none;">'+
       '<div style="font-size:12.5px;margin-bottom:8px;">Ishikawa <b>adaptado</b> de un caso real de aula: el <b>efecto</b> en la cabeza y las <b>6 categor\u00edas</b> con sus causas. Las causas se reescribieron como hechos observables (ver la gu\u00eda de redacci\u00f3n de abajo); en \u00e1mbar, las tres priorizadas en el Pareto.</div>'+
@@ -2159,7 +2159,7 @@ function render(){
     S.especificos.forEach(function(e,i){
       /* Cada nivel de la rama cumple una función distinta y se le dice al alumno
          cuál: la causa priorizada (casi siempre la raíz) decide la herramienta;
-         la causa principal de su rama es lo que el problema promete reducir. */
+         la causa directa de su rama es lo que el problema promete reducir. */
       var subTxt = peCadena(e) + peAvisoMisma(i);
       pe+='<div class="peItem"><div class="peHead"><span class="peTag">PE'+(i+1)+'</span><span class="peCat">'+esc(e.categoria)+'</span></div>'+
           subTxt+
@@ -2168,14 +2168,14 @@ function render(){
           '<label style="margin-top:10px;">Problema específico</label>'+
           '<button type="button" class="ejBtn" style="margin:0 0 6px;" onclick="proponerPE('+i+')">armar desde la herramienta</button>'+
           '<div class="varBox" style="margin:0 0 8px;border-left-color:#2f6d6a;">'+
-          '<div class="varTit" style="color:#2f6d6a;">¿Qué le hace tu herramienta a la causa principal?</div>'+
+          '<div class="varTit" style="color:#2f6d6a;">¿Qué le hace tu herramienta a la causa directa?</div>'+
           '<select onchange="elegirVerboPE('+i+',this.value)">'+opcionesVerbo(e.verbo)+'</select>'+
           campoVerboLibre(i, e)+
           '<p class="note" style="font-size:12px;margin:6px 0 0;">El verbo fija la meta que tendrás que demostrar en el <b>paso 12</b>: si dices <b>elimina</b>, tu indicador tiene que llegar a cero; si dices <b>reduce</b>, basta un porcentaje de mejora. Ante la duda, el verbo más modesto es más defendible: es peor prometer eliminar y quedarse a medias que reducir y superarlo.</p>'+
-          '<p class="note" style="font-size:13px;margin:5px 0 0;">El verbo va sobre la <b>causa principal</b>, que es tu VD, no sobre la causa raíz. La herramienta <b>corrige</b> la causa raíz y, como consecuencia, <b>reduce</b> la causa principal: por eso «reduce» suele ser el verbo correcto. Tampoco describas lo que quieres lograr en todo el proyecto: eso ya está en tu propósito.</p>'+
+          '<p class="note" style="font-size:13px;margin:5px 0 0;">El verbo va sobre la <b>causa directa</b>, que es tu VD, no sobre la causa raíz. La herramienta <b>corrige</b> la causa raíz y, como consecuencia, <b>reduce</b> la causa directa: por eso «reduce» suele ser el verbo correcto. Tampoco describas lo que quieres lograr en todo el proyecto: eso ya está en tu propósito.</p>'+
           '<p class="note" style="font-size:12px;margin:5px 0 0;">Los verbos de <b>Bloom</b> son otra familia: describen lo que hace <b>quien investiga</b> («determinar», «evaluar», «diseñar»), no lo que hace la herramienta. Úsalos solo si redactas el objetivo como «Determinar en qué medida…», y no los mezcles con los de arriba en un mismo enunciado.</p>'+
           '</div>'+
-          '<textarea rows="3" class="peProblem" style="font-weight:500;" oninput="S.especificos['+i+'].problema=this.value;peRefrescarCirculo('+i+')" placeholder="Problema espec\u00edfico: lo que reduce tu herramienta es la causa principal\u2026">'+esc(e.problema)+'</textarea>'+
+          '<textarea rows="3" class="peProblem" style="font-weight:500;" oninput="S.especificos['+i+'].problema=this.value;peRefrescarCirculo('+i+')" placeholder="Problema espec\u00edfico: lo que reduce tu herramienta es la causa directa\u2026">'+esc(e.problema)+'</textarea>'+
           '<div id="peCirc'+i+'">'+peAvisoCirculo(i)+'</div></div>';
     });
     if(!pe) pe='<p class="note">No hay '+rotuloNivel(true)+' priorizadas. Vuelve al Pareto (paso 7) y prioriza 3.</p>';
@@ -2188,7 +2188,7 @@ function render(){
       '<h2 style="margin:0;">10 · Problemas específicos y herramientas</h2>'+
       '<button type="button" class="ejBtn" onclick="excelProblemas()">↓ descargar Excel</button></div>'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<p class="note" style="margin:0;font-size:14.5px;">Cada '+rotuloNivel()+' priorizada en el Pareto genera un problema espec\u00edfico. La <b>causa ra\u00edz</b> decide la herramienta, la que respald\u00f3 tu an\u00e1lisis bibliom\u00e9trico (paso 8). La <b>causa principal</b> de su rama es lo que el problema promete reducir: tu variable dependiente.</p>'+
+      '<p class="note" style="margin:0;font-size:14.5px;">Cada '+rotuloNivel()+' priorizada en el Pareto genera un problema espec\u00edfico. La <b>causa ra\u00edz</b> decide la herramienta, la que respald\u00f3 tu an\u00e1lisis bibliom\u00e9trico (paso 8). La <b>causa directa</b> de su rama —la de primer nivel, la que produce el problema sin intermediarios— es lo que el problema promete reducir: tu variable dependiente.</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'pe\')">ver ejemplo</button></div>'+
       '<div class="ejBox" id="ej_pe" style="display:none;">PE1: ¿De qué manera el rediseño del flujo de trabajo (BPMN, AS-IS → TO-BE) reduce el tiempo de ciclo del proceso…? · Herramienta: BPMN (sus productos son el SOP y la matriz RACI). PE2: ¿De qué manera la automatización de tareas repetitivas (RPA integrado al ERP) reduce los reprocesos…? · Herramienta: RPA + ERP. PE3: ¿De qué manera el seguimiento de tiempos por etapa (KPIs bajo SCOR) incrementa la cobertura de control…? · Herramienta: KPIs bajo SCOR.</div>'+
       pe+
@@ -2207,7 +2207,7 @@ function render(){
 
       '<div class="bibRegla">'+
       '<div class="bibReglaTit">Aquí sí se apunta a la causa raíz</div>'+
-      '<p>En el resto del planteamiento trabajas con el efecto y con las causas principales. <b>La búsqueda bibliográfica es la excepción</b>: se hace sobre la causa raíz, porque lo que necesitas saber es qué herramienta la elimina, ya sea para <b>confirmar</b> la que tienes en mente o para <b>encontrar</b> una mejor.</p>'+
+      '<p>En el resto del planteamiento trabajas con el efecto y con las causas directas. <b>La búsqueda bibliográfica es la excepción</b>: se hace sobre la causa raíz, porque lo que necesitas saber es qué herramienta la elimina, ya sea para <b>confirmar</b> la que tienes en mente o para <b>encontrar</b> una mejor.</p>'+
       '<ol>'+
       '<li><b>Primero explora: busca la causa, sin la herramienta.</b> La fórmula describe el fenómeno que provoca el problema y el proceso donde ocurre. Así ves <b>todas</b> las soluciones que la literatura ha probado contra esa causa, y no solo la que ya conocías.</li>'+
       '<li><b>Después confirma: causa raíz + herramienta.</b> Si tu herramienta candidata aparece en los mapas, haz una segunda búsqueda que una la causa raíz con la herramienta, para reunir evidencia de que funciona. Si no aparece, también es un hallazgo: cámbiala por la que tiene respaldo, o mantenla y decláralo como limitación. <i>Si buscas la herramienta desde el principio, solo encontrarás artículos que la mencionan, y nunca sabrás si había algo mejor.</i></li>'+
@@ -3813,7 +3813,7 @@ function leyendaPrior(){
          '<p class="note" style="font-size:12.5px;margin:8px 0 0;">'+
          'Están resaltadas en el árbol de abajo, y la cadena que lleva hasta cada una queda en tono suave. '+
          'Con estas tres harás la <b>búsqueda bibliográfica del paso 8</b>, y en el <b>paso 10</b> cada una genera un problema específico: '+
-         'la causa priorizada decide la herramienta, y la causa principal de su rama es lo que el problema promete reducir. '+
+         'la causa priorizada decide la herramienta, y la causa directa de su rama es lo que el problema promete reducir. '+
          'si cambias su redacción aquí, vuelve al paso 7 para que el Pareto las reconozca.</p>'+
          '</div>';
 }
