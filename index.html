@@ -267,6 +267,8 @@
   .pqCab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
          font-size:15px;color:var(--teal);}
   .pqCab>b{flex-shrink:0;}
+  .pqGrupo{margin-top:9px;padding:9px 12px;background:#eef6f5;border:1px solid #c3ded9;border-left:3px solid var(--teal);border-radius:5px;font-size:13px;line-height:1.5;color:#2f3d3a;}
+  .pqGrupo span{display:block;margin-top:4px;color:#4a5a60;}
   .pqTip{margin-top:9px;padding:8px 11px;background:#fff;border-left:3px solid var(--teal);
          border-radius:0 4px 4px 0;font-size:13px;color:#4a5a60;line-height:1.5;}
   .pqChain{display:flex;flex-direction:column;margin-top:12px;}
@@ -3616,6 +3618,9 @@ function pqHTML(cz){
        '<button type="button" class="ejBtn" onclick="pqCerrar()">cerrar</button></span></div>';
   h += '<p class="note" style="font-size:13px;margin:6px 0 0;">Cada respuesta pasa a ser la pregunta siguiente, hasta llegar a la causa de fondo. '+
        'No tienen que ser exactamente cinco. Busca fallas del <b>proceso o del sistema</b>, no culpables.</p>';
+  h += '<div class="pqGrupo"><b>👥 Háganlo en grupo.</b> Una persona pregunta <b>«¿por qué pasó?»</b> y las demás responden con <b>hechos</b> '+
+       '(lo que vieron en la empresa, datos, registros). Turnen quién pregunta en cada causa: así nadie se queda con su primera idea. '+
+       '<span>Una cadena explica <b>una sola causa</b> del diagrama: si aparecen dos razones distintas, abre los porqués de otra causa.</span></div>';
   h += '<div class="pqTip">'+pqPista()+'</div>';
   h += pqParametros();
 
