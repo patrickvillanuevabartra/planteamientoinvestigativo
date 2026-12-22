@@ -2196,32 +2196,28 @@ function render(){
         '<button class="btnMini" onclick="go(6)">← corregir el problema central</button></div>' : '')+
 
       '<div class="blockLbl" style="margin-top:20px;">◆ B · Arma la pregunta</div>'+
-      '<div class="cohV med" style="font-size:13.5px;">La pregunta se arma con tres datos que ya escribiste: tu <b>línea de investigación</b> (paso 4), '+
-      'tu <b>propósito</b> (paso 3) y tu <b>empresa con el año</b> (paso 2). '+
-      'El problema central <b>no se copia</b> dentro de la pregunta: ya lo usaste en el paso A para comprobar que tu propósito va bien encaminado.</div>'+
-      '<div class="insBox" style="margin-top:10px;"><div class="insCard"><b>Línea de investigación (paso 4)</b><span>'+
-      (lineaTexto() ? esc(lineaTexto()) : '<i style="color:#a8501e;">sin definir</i>')+'</span></div></div>'+
-      '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 6px;">'+
-      '<p class="note" style="margin:0;font-size:12.5px;"><b>Así se arma:</b> ¿De qué manera la aplicación de <b>[tu línea]</b> <b>[el verbo de tu propósito]</b> <b>[lo que quieres mejorar]</b> '+esc(contextoEmpresa().replace(/\.$/,''))+'?'+
-      (partirProposito() ? '<br>En tu caso, el verbo es <b>«'+esc(partirProposito().verbo)+'»</b>: tu propósito dice «'+esc(String(S.proposito||'').trim().split(/\s+/)[0])+'» y en la pregunta va en presente.' : '')+'</p>'+
+      '<p class="note" style="margin:0 0 8px;">La pregunta se arma con <b>tres datos que ya escribiste</b>, en este orden. '+
+      'El problema central <b>no se copia</b> dentro de la pregunta: ya lo usaste en el paso A.</p>'+
+      '<div class="varBox">'+
+      '<div class="varTit">Los tres datos, en el orden en que entran a la pregunta</div>'+
+      '<div class="varFija"><span class="varEt">① Tu línea · paso 4</span>'+
+      '<span class="varVal">'+esc(lineaTexto()||'— sin elegir')+'</span></div>'+
+      '<div class="varFija"><span class="varEt">② Tu propósito · paso 3</span>'+
+      '<span class="varVal">'+esc(S.proposito||'— sin definir')+
+      (partirProposito() ? '<br><span class="note" style="font-size:12.5px;">Entra con el verbo en presente: <b>«'+esc(String(S.proposito||'').trim().split(/\s+/)[0])+'» → «'+esc(partirProposito().verbo)+'»</b></span>' : '')+
+      '</span></div>'+
+      '<div class="varFija" style="border-bottom:none;padding-bottom:0;margin-bottom:0;">'+
+      '<span class="varEt">③ Tu empresa, lugar y año · paso 2</span>'+
+      '<span class="varVal">'+esc(contextoEmpresa().replace(/^en la\s+/,'').replace(/\.$/,''))+'</span></div>'+
+      '<p class="note" style="margin:12px 0 0;font-size:13px;"><b>Así queda:</b> ¿De qué manera la aplicación de <b>①</b> <b>②</b> <b>③</b>?</p>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px;">'+
+      '<button type="button" class="ejBtn" onclick="rearmarProblemaGeneral()">armar la pregunta con estos datos</button>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'pgr\')">ver ejemplo</button></div>'+
       '<div class="ejBox" id="ej_pgr" style="display:none;">'+
-      '<i>¿De qué manera la aplicación de la gestión por procesos y la mejora continua reduce el tiempo de atención de entrega de bienes y/o servicios al área de ingeniería en la Empresa Alfa S.A.C., Lima, 2026?</i>'+
-      '<p class="note" style="font-size:12px;margin:8px 0 0;">Problema general del caso, tal como aparece en su matriz de consistencia.</p>'+
+      '<i>¿De qué manera la aplicación de <b>la gestión por procesos y la mejora continua</b> <b>reduce el tiempo de atención de entrega de bienes y/o servicios al área de ingeniería</b> <b>en la Empresa Alfa S.A.C., Lima, 2026</b>?</i>'+
+      '<p class="note" style="font-size:12px;margin:8px 0 0;">① la línea · ② el propósito con el verbo en presente · ③ la empresa, el lugar y el año. Es el problema general del caso, tal como aparece en su matriz de consistencia.</p>'+
       '</div>'+
-      '<div class="varBox">'+
-      '<div class="varTit">Los tres datos que usa la pregunta</div>'+
-      '<div class="varFija"><span class="varEt">Propósito · paso 3</span>'+
-      '<span class="varVal">'+esc(S.proposito||'— sin definir')+'</span></div>'+
-      '<div class="varFija"><span class="varEt">Línea · paso 4</span>'+
-      '<span class="varVal">'+esc(lineaTexto()||'— sin elegir')+'</span></div>'+
-      '<div class="varFija" style="border-bottom:none;padding-bottom:0;margin-bottom:0;">'+
-      '<span class="varEt">Empresa y año · paso 2</span>'+
-      '<span class="varVal">'+esc((String(S.empresa||'').trim().replace(/\s*[,.]+$/,'')||'— sin empresa')+
-        (ciudad()?', '+String(ciudad()).trim().replace(/[\s,.;]+$/,''):'')+' · '+
-        (anio()||'sin año: faltan las fechas'))+'</span></div>'+
-      '<button type="button" class="ejBtn" style="margin-top:9px;" onclick="rearmarProblemaGeneral()">armar la pregunta con estos datos</button>'+
-      '<p class="note" style="font-size:12px;margin:8px 0 0;">El botón escribe la pregunta por ti y pone el verbo en presente («Reducir» → «reduce»). Después puedes corregirla a mano en el recuadro de abajo.</p>'+
+      '<p class="note" style="font-size:12px;margin:8px 0 0;">El botón escribe la pregunta por ti. Después puedes corregirla a mano en el recuadro de abajo.</p>'+
       '</div>'+
       '<textarea rows="3" id="f_pg" style="font-style:italic;" oninput="S.problemaGeneral=this.value;refrescarCoherencia()" placeholder="¿De qué manera… '+esc(contextoEmpresa().replace(/\.$/,''))+'?">'+esc(S.problemaGeneral)+'</textarea>'+
       '<div id="cohWrap">'+panelCoherencia(S.problemaGeneral||'')+'</div>'+
