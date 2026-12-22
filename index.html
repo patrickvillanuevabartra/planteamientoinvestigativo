@@ -2196,7 +2196,8 @@ function render(){
       '<div class="insBox" style="margin-top:10px;"><div class="insCard"><b>Línea de investigación (paso 4)</b><span>'+
       (lineaTexto() ? esc(lineaTexto()) : '<i style="color:#a8501e;">sin definir</i>')+'</span></div></div>'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 6px;">'+
-      '<p class="note" style="margin:0;font-size:12.5px;">Fórmula: ¿De qué manera <b>[la línea]</b> <b>[el propósito, en presente]</b> en la empresa '+esc(S.empresa||'[Nombre]')+', '+esc(S.ubicacion||'[lugar]')+', '+anio()+'?</p>'+
+      '<p class="note" style="margin:0;font-size:12.5px;">Fórmula: ¿De qué manera la aplicación de <b>[la línea]</b> <b>[el verbo del propósito, en presente]</b> <b>[lo que mide el propósito]</b> '+esc(contextoEmpresa().replace(/\.$/,''))+'?'+
+      (partirProposito() ? '<br>En tu caso, el verbo es <b>«'+esc(partirProposito().verbo)+'»</b>, que sale de «'+esc(String(S.proposito||'').trim().split(/\s+/)[0])+'» en tu propósito.' : '')+'</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'pgr\')">ver ejemplo</button></div>'+
       '<div class="ejBox" id="ej_pgr" style="display:none;">'+
       '<i>¿De qué manera la aplicación de la gestión por procesos y la mejora continua reduce el tiempo de atención de entrega de bienes y/o servicios al área de ingeniería en la Empresa Alfa S.A.C., Lima, 2026?</i>'+
@@ -4519,8 +4520,9 @@ function ciudad(){
   return partes.length ? partes[partes.length-1] : '';
 }
 function contextoEmpresa(){
-  var e = S.empresa ? ('en la '+S.empresa) : 'en la empresa';
-  var c = ciudad();
+  var emp = String(S.empresa||'').trim().replace(/\s*[,.]+$/,'');
+  var e = emp ? ('en la '+emp) : 'en la empresa';
+  var c = String(ciudad()||'').trim().replace(/[\s,.;]+$/,'');
   return e + (c ? ', '+c : '') + ', ' + anioOAviso() + '.';
 }
 
