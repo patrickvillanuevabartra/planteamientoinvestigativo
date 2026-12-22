@@ -2163,7 +2163,10 @@ function render(){
       '<h2 style="margin:0;">09 · Problema general</h2>'+
       '<button type="button" class="ejBtn" onclick="excelProblemas()">↓ descargar Excel</button></div>'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">'+
-      '<p class="note" style="margin:0;">El planteamiento del problema general comprende dos momentos. <b>Verificación de coherencia:</b> comprobar que el propósito y el problema central expresen la misma idea. <b>Formulación de la pregunta:</b> redactar la interrogante principal alineada con el tema de investigación. La revisarás con los hallazgos del análisis bibliométrico en el paso 8.</p>'+
+      '<p class="note" style="margin:0;">Aquí escribes la <b>pregunta principal</b> de tu investigación. Se hace en dos pasos: '+
+      '<b>A)</b> compruebas que tu propósito y tu problema central hablan de lo mismo, y '+
+      '<b>B)</b> armas la pregunta. Ten a mano lo que encontraste en el análisis bibliométrico (paso 8): '+
+      'te sirve para confirmar que lo que propones tiene respaldo en otros estudios.</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'pg\')">ver ejemplo</button></div>'+
       '<div class="ejBox" id="ej_pg" style="display:none;">'+
       '<b>Cómo se arma, con el caso de la Empresa Alfa:</b>'+
@@ -2175,11 +2178,12 @@ function render(){
       '</tbody></table>'+
       '<b>Problema general que redactó:</b><br>'+
       '<i>¿De qué manera la <b>aplicación de la gestión por procesos y la mejora continua</b> <b>reduce el tiempo de atención de entrega de bienes y/o servicios al área de ingeniería</b> en la Empresa Alfa S.A.C., Lima, 2026?</i>'+
-      '<p class="note" style="font-size:12px;margin:8px 0 0;">Mira el verbo. El propósito decía <b>reducir</b> el tiempo de atención, y la pregunta vuelve a decir <b>reducir</b>. Si en tu pregunta aparece un verbo distinto al de tu propósito, alguno de los dos se te movió: revísalo antes de continuar.</p>'+
+      '<p class="note" style="font-size:12px;margin:8px 0 0;">Fíjate en el verbo: el propósito dice <b>«reducir»</b> y la pregunta dice <b>«reduce»</b>. Es el mismo verbo. Si en tu pregunta aparece otro verbo, corrige la pregunta o el propósito para que coincidan.</p>'+
       '</div>'+
 
-      '<div class="blockLbl" style="margin-top:16px;">◆ Primero · ¿El propósito y el problema central dicen lo mismo?</div>'+
-      '<p class="note" style="margin:0 0 2px;">Lee los dos textos de abajo y compáralos: van <mark>resaltadas</mark> las palabras que aparecen en los dos. Como el proyecto apunta al problema central, tu propósito tiene que estar hablando de eso mismo.</p>'+
+      '<div class="blockLbl" style="margin-top:16px;">◆ A · Comprueba que tu propósito y tu problema central hablan de lo mismo</div>'+
+      '<p class="note" style="margin:0 0 2px;">Compara los dos textos de abajo. Las palabras que aparecen en ambos están <mark>resaltadas</mark>. '+
+      'Si casi no hay palabras resaltadas, tu propósito apunta a otro problema: corrige uno de los dos antes de seguir.</p>'+
       '<div class="insBox">'+
       '<div class="insCard"><b>Problema central — Ishikawa (paso 6)</b><span>'+
       (S.efectoCentral ? resaltarComunes(S.efectoCentral, S.proposito||'') : '<i style="color:#a8501e;">sin definir</i>')+'</span></div>'+
@@ -2191,32 +2195,35 @@ function render(){
         '<button class="btnMini" onclick="go(3)">← corregir el propósito</button>'+
         '<button class="btnMini" onclick="go(6)">← corregir el problema central</button></div>' : '')+
 
-      '<div class="blockLbl" style="margin-top:20px;">◆ Después · Redacta el problema general</div>'+
-      '<div class="cohV med" style="font-size:13.5px;">La pregunta es <b>la línea + el propósito ya alineado con el problema central</b>. El problema central no se copia dentro de la pregunta: es lo que garantiza que el propósito apunte a donde debe.</div>'+
+      '<div class="blockLbl" style="margin-top:20px;">◆ B · Arma la pregunta</div>'+
+      '<div class="cohV med" style="font-size:13.5px;">La pregunta se arma con tres datos que ya escribiste: tu <b>línea de investigación</b> (paso 4), '+
+      'tu <b>propósito</b> (paso 3) y tu <b>empresa con el año</b> (paso 2). '+
+      'El problema central <b>no se copia</b> dentro de la pregunta: ya lo usaste en el paso A para comprobar que tu propósito va bien encaminado.</div>'+
       '<div class="insBox" style="margin-top:10px;"><div class="insCard"><b>Línea de investigación (paso 4)</b><span>'+
       (lineaTexto() ? esc(lineaTexto()) : '<i style="color:#a8501e;">sin definir</i>')+'</span></div></div>'+
       '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:8px 0 6px;">'+
-      '<p class="note" style="margin:0;font-size:12.5px;">Fórmula: ¿De qué manera la aplicación de <b>[la línea]</b> <b>[el verbo del propósito, en presente]</b> <b>[lo que mide el propósito]</b> '+esc(contextoEmpresa().replace(/\.$/,''))+'?'+
-      (partirProposito() ? '<br>En tu caso, el verbo es <b>«'+esc(partirProposito().verbo)+'»</b>, que sale de «'+esc(String(S.proposito||'').trim().split(/\s+/)[0])+'» en tu propósito.' : '')+'</p>'+
+      '<p class="note" style="margin:0;font-size:12.5px;"><b>Así se arma:</b> ¿De qué manera la aplicación de <b>[tu línea]</b> <b>[el verbo de tu propósito]</b> <b>[lo que quieres mejorar]</b> '+esc(contextoEmpresa().replace(/\.$/,''))+'?'+
+      (partirProposito() ? '<br>En tu caso, el verbo es <b>«'+esc(partirProposito().verbo)+'»</b>: tu propósito dice «'+esc(String(S.proposito||'').trim().split(/\s+/)[0])+'» y en la pregunta va en presente.' : '')+'</p>'+
       '<button type="button" class="ejBtn" onclick="toggleEj(\'pgr\')">ver ejemplo</button></div>'+
       '<div class="ejBox" id="ej_pgr" style="display:none;">'+
       '<i>¿De qué manera la aplicación de la gestión por procesos y la mejora continua reduce el tiempo de atención de entrega de bienes y/o servicios al área de ingeniería en la Empresa Alfa S.A.C., Lima, 2026?</i>'+
       '<p class="note" style="font-size:12px;margin:8px 0 0;">Problema general del caso, tal como aparece en su matriz de consistencia.</p>'+
       '</div>'+
       '<div class="varBox">'+
-      '<div class="varTit">De aquí sale el problema general</div>'+
+      '<div class="varTit">Los tres datos que usa la pregunta</div>'+
       '<div class="varFija"><span class="varEt">Propósito · paso 3</span>'+
       '<span class="varVal">'+esc(S.proposito||'— sin definir')+'</span></div>'+
       '<div class="varFija"><span class="varEt">Línea · paso 4</span>'+
       '<span class="varVal">'+esc(lineaTexto()||'— sin elegir')+'</span></div>'+
       '<div class="varFija" style="border-bottom:none;padding-bottom:0;margin-bottom:0;">'+
       '<span class="varEt">Empresa y año · paso 2</span>'+
-      '<span class="varVal">'+esc((S.empresa||'— sin empresa')+(ciudad()?', '+ciudad():'')+' · '+
+      '<span class="varVal">'+esc((String(S.empresa||'').trim().replace(/\s*[,.]+$/,'')||'— sin empresa')+
+        (ciudad()?', '+String(ciudad()).trim().replace(/[\s,.;]+$/,''):'')+' · '+
         (anio()||'sin año: faltan las fechas'))+'</span></div>'+
-      '<button type="button" class="ejBtn" style="margin-top:9px;" onclick="rearmarProblemaGeneral()">armar desde estos datos</button>'+
-      '<p class="note" style="font-size:12px;margin:8px 0 0;">Se arma con la misma fórmula del tema, pero en forma de pregunta: el verbo del propósito pasa a presente («Reducir» → «reduce») y la línea entra como lo que produce el efecto.</p>'+
+      '<button type="button" class="ejBtn" style="margin-top:9px;" onclick="rearmarProblemaGeneral()">armar la pregunta con estos datos</button>'+
+      '<p class="note" style="font-size:12px;margin:8px 0 0;">El botón escribe la pregunta por ti y pone el verbo en presente («Reducir» → «reduce»). Después puedes corregirla a mano en el recuadro de abajo.</p>'+
       '</div>'+
-      '<textarea rows="3" id="f_pg" style="font-style:italic;" oninput="S.problemaGeneral=this.value;refrescarCoherencia()" placeholder="¿De qué manera… en la empresa '+esc(S.empresa||'[Nombre]')+', '+esc(S.ubicacion||'[lugar]')+', '+anio()+'?">'+esc(S.problemaGeneral)+'</textarea>'+
+      '<textarea rows="3" id="f_pg" style="font-style:italic;" oninput="S.problemaGeneral=this.value;refrescarCoherencia()" placeholder="¿De qué manera… '+esc(contextoEmpresa().replace(/\.$/,''))+'?">'+esc(S.problemaGeneral)+'</textarea>'+
       '<div id="cohWrap">'+panelCoherencia(S.problemaGeneral||'')+'</div>'+
 
       '<div class="actions"><button class="btnGhost" onclick="go(8)">← Volver al análisis bibliométrico</button>'+
@@ -2935,15 +2942,15 @@ function analisisCentralProposito(){
   var efe=S.efectoCentral||'', prop=S.proposito||'';
   if(!efe.trim() || !prop.trim()){
     return { cls:'no', n:0,
-      txt:'Falta uno de los dos. Complet\u00e1lo antes de redactar el problema general.' };
+      txt:'Falta uno de los dos textos. Complétalo antes de armar la pregunta.' };
   }
   var n=compartidas(efe,prop);
   if(n>=2) return { cls:'ok', n:n,
-    txt:'Coinciden: el prop\u00f3sito recoge lo que el Ishikawa se\u00f1ala como problema central. Puedes redactar.' };
+    txt:'Van bien: tu propósito y tu problema central hablan de lo mismo. Ya puedes armar la pregunta.' };
   if(n===1) return { cls:'med', n:n,
-    txt:'Se tocan en un solo t\u00e9rmino. Revisa si el prop\u00f3sito apunta de verdad a ese problema, o si le falta nombrarlo.' };
+    txt:'Solo comparten una palabra. Revisa si tu propósito de verdad busca resolver ese problema, o si le falta nombrarlo.' };
   return { cls:'no', n:0,
-    txt:'No hablan de lo mismo. El proyecto apunta al problema central, as\u00ed que uno de los dos est\u00e1 mal planteado: corrige el prop\u00f3sito (paso 3) o el problema central (paso 6).' };
+    txt:'No hablan de lo mismo. Tu propósito tiene que buscar resolver tu problema central: corrige el propósito (paso 3) o el problema central (paso 6).' };
 }
 function panelInsumos(){
   function card(t,v,falta){
@@ -2959,10 +2966,10 @@ function panelCoherencia(pg){
   function chip(ok,t){ return '<span class="cohChip '+(ok?'ok':'no')+'">'+(ok?'\u2713':'!')+' '+t+'</span>'; }
   var lin=lineaTexto(), efe=S.efectoCentral||'', prop=S.proposito||'';
   return '<div class="cohBox">'+
-    chip(/\u00bf/.test(pg) && /\?/.test(pg), 'Redactado como pregunta')+
-    chip(!!lin  && compartidas(pg,lin) >=1, 'Recoge la l\u00ednea')+
-    chip(!!prop && compartidas(pg,prop)>=1, 'Recoge el prop\u00f3sito')+
-    chip(!!efe  && compartidas(pg,efe) >=1, 'Sigue apuntando al problema central')+
+    chip(/\u00bf/.test(pg) && /\?/.test(pg), 'Está escrita como pregunta (¿…?)')+
+    chip(!!lin  && compartidas(pg,lin) >=1, 'Menciona tu línea')+
+    chip(!!prop && compartidas(pg,prop)>=1, 'Menciona tu propósito')+
+    chip(!!efe  && compartidas(pg,efe) >=1, 'Habla del mismo problema del Ishikawa')+
     '</div>';
 }
 function refrescarCoherencia(){
